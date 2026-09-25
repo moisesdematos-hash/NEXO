@@ -39,6 +39,7 @@ import { useToast } from '../../components/ui/Toast';
 import { EventFormModal } from './components/EventFormModal';
 import { EventRow } from '../../services/eventsService';
 import { downloadAllEventsICS, downloadEventICS, getGoogleCalendarUrl } from '../../utils/calendarExport';
+import { useTranslation } from '../../i18n';
 
 type CalendarViewMode = 'daily' | 'weekly' | 'monthly';
 type EventCategory = 'all' | 'work' | 'personal' | 'health' | 'leisure';
@@ -61,6 +62,7 @@ export const CalendarPage: React.FC = () => {
   const navigate = useNavigate();
   const { events, isLoading, isError, refetch, deleteEvent, createEvent } = useEvents();
   const { showToast } = useToast();
+  const { t } = useTranslation();
 
   const [viewMode, setViewMode] = useState<CalendarViewMode>('daily');
   const [selectedDate, setSelectedDate] = useState<Date>(new Date());
@@ -394,7 +396,7 @@ export const CalendarPage: React.FC = () => {
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
           <h1 className="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white tracking-tight">
-            Agenda & Calendário
+            {t('calendar.title')}
           </h1>
           <p className="text-sm text-slate-500 dark:text-slate-400 capitalize mt-0.5">
             {formattedDateTitle}
@@ -408,7 +410,7 @@ export const CalendarPage: React.FC = () => {
             size="md"
             leftIcon={<ArrowLeft size={18} />}
           >
-            Voltar
+            {t('common.back')}
           </Button>
 
           <Button
@@ -425,7 +427,7 @@ export const CalendarPage: React.FC = () => {
             leftIcon={<ExternalLink size={15} />}
             className="text-xs font-bold"
           >
-            Exportar Agenda (.ics)
+            {t('calendar.exportCalendar')}
           </Button>
 
           <Button
@@ -435,7 +437,7 @@ export const CalendarPage: React.FC = () => {
             leftIcon={<SlidersHorizontal size={15} />}
             className="text-xs"
           >
-            Personalizar
+            {t('nav.settings')}
           </Button>
           <Button
             onClick={() => {
@@ -446,7 +448,7 @@ export const CalendarPage: React.FC = () => {
             size="md"
             leftIcon={<Plus size={20} />}
           >
-            Novo Evento
+            {t('calendar.addEvent')}
           </Button>
         </div>
       </div>

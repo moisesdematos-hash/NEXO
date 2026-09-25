@@ -4,32 +4,35 @@ import {
   Smartphone, ArrowRight, Sparkles, CheckCircle2
 } from 'lucide-react';
 import { Link } from 'react-router-dom';
+import { useTranslation } from '../../../i18n';
 
 export const FeaturesSection: React.FC = () => {
+  const { t } = useTranslation();
+
   const primaryPillars = [
     {
       icon: <Users className="text-amber-400" size={32} />,
-      badge: 'Pilar 1 • Família & Casa',
-      title: 'Orçamento Familiar & Chat da Casa',
-      description: 'Acabe com o caos financeiro e discussões domésticas. Controle as despesas da casa com teto orçamental, divida contas e use o Chat de Família com IA para planear ementas e listas de compras sincronizadas.',
+      badge: t('landing.featureFamilyTitle'),
+      title: t('landing.featureFamilyTitle'),
+      description: t('landing.featureFamilyDesc'),
       highlights: ['Divisão de despesas e saldos em tempo real', 'Chat da família com sugestões de IA', 'Listas de supermercado partilhadas'],
       color: 'from-amber-500/20 via-orange-500/10 to-slate-900 border-amber-500/40 shadow-amber-500/10',
       tagColor: 'bg-amber-500/15 text-amber-300 border-amber-500/30',
     },
     {
       icon: <GraduationCap className="text-cyan-400" size={32} />,
-      badge: 'Pilar 2 • Hub Académico',
-      title: 'Estudantes, Mentores IA & Exames',
-      description: 'O explicador particular gratuito no bolso. Mentores de IA para Matemática, Ciências, Línguas e História, com simuladores de testes com correção imediata, flashcards e calculadora de média final.',
+      badge: t('landing.featureStudyTitle'),
+      title: t('landing.featureStudyTitle'),
+      description: t('landing.featureStudyDesc'),
       highlights: ['Professores de IA 24h para todas as disciplinas', 'Simulador de exames com correção passo a passo', 'Temporizador Pomodoro com sons binaurais'],
       color: 'from-cyan-500/20 via-blue-500/10 to-slate-900 border-cyan-500/40 shadow-cyan-500/10',
       tagColor: 'bg-cyan-500/15 text-cyan-300 border-cyan-500/30',
     },
     {
       icon: <BookOpen className="text-purple-400" size={32} />,
-      badge: 'Pilar 3 • Autodidata',
-      title: 'Aprender Qualquer Assunto com IA',
-      description: 'Transforme curiosidade em conhecimento prático. Peça à IA para desenhar uma trilha de estudo estruturada para qualquer tópico, acompanhe os seus livros com resumos inteligentes e pratique com quizzes diários.',
+      badge: t('landing.featureAiTitle'),
+      title: t('landing.featureAiTitle'),
+      description: t('landing.featureAiDesc'),
       highlights: ['Cursos personalizados gerados por IA em segundos', 'Acompanhamento de metas de leitura anual', 'Quizzes e desafios para reter conhecimento'],
       color: 'from-purple-500/20 via-indigo-500/10 to-slate-900 border-purple-500/40 shadow-purple-500/10',
       tagColor: 'bg-purple-500/15 text-purple-300 border-purple-500/30',
@@ -49,8 +52,8 @@ export const FeaturesSection: React.FC = () => {
     },
     {
       icon: <Smartphone className="text-rose-400" size={22} />,
-      title: 'PWA Nativo & 100% Offline',
-      description: 'Instale no telemóvel como app nativa e use tudo mesmo sem Internet com privacidade total.',
+      title: t('landing.featureOfflineTitle'),
+      description: t('landing.featureOfflineDesc'),
     },
   ];
 
@@ -65,15 +68,15 @@ export const FeaturesSection: React.FC = () => {
         {/* Section Header */}
         <div className="text-center max-w-3xl mx-auto space-y-4">
           <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-indigo-950/80 border border-indigo-500/30 text-indigo-300 font-extrabold text-xs tracking-wider uppercase">
-            <Sparkles size={14} className="text-amber-400" /> Os 3 Grandes Pilares do NEXO
+            <Sparkles size={14} className="text-amber-400" /> {t('landing.featuresTitle')}
           </div>
 
           <h2 className="text-3xl sm:text-5xl font-black tracking-tight text-white">
-            Uma plataforma completa para tudo o que mais importa.
+            {t('landing.featuresTitle')}
           </h2>
 
           <p className="text-base sm:text-lg text-slate-300 leading-relaxed font-normal">
-            Concebido para famílias que procuram harmonia, estudantes que querem notas de topo e quem deseja nunca parar de aprender.
+            {t('landing.featuresSubtitle')}
           </p>
         </div>
 

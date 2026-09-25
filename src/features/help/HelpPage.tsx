@@ -8,6 +8,7 @@ import { Card } from '../../components/ui/Card';
 import { Button } from '../../components/ui/Button';
 import { Badge } from '../../components/ui/Badge';
 import { useToast } from '../../components/ui/Toast';
+import { useTranslation } from '../../i18n';
 
 interface FAQItem {
   id: string;
@@ -79,6 +80,7 @@ const FAQ_DATABASE: FAQItem[] = [
 export const HelpPage: React.FC = () => {
   const navigate = useNavigate();
   const { showToast } = useToast();
+  const { t } = useTranslation();
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedCategory, setSelectedCategory] = useState<string>('all');
   const [expandedId, setExpandedId] = useState<string | null>('faq-1');
@@ -146,15 +148,15 @@ export const HelpPage: React.FC = () => {
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-6 relative z-10">
           <div className="space-y-2">
             <Badge variant="primary" className="bg-indigo-500/30 text-indigo-200 border-indigo-400/30">
-              Central de Suporte & Conhecimento
+              {t('help.title')}
             </Badge>
 
             <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight">
-              Como podemos ajudar hoje?
+              {t('help.title')}
             </h1>
 
             <p className="text-sm text-indigo-200/80">
-              Encontre respostas rápidas sobre voz, IA, tarefas de família e privacidade
+              {t('help.subtitle')}
             </p>
           </div>
 
@@ -166,7 +168,7 @@ export const HelpPage: React.FC = () => {
               leftIcon={<ArrowLeft size={18} />}
               className="bg-white/10 hover:bg-white/20 text-white border-white/20 font-bold shrink-0"
             >
-              Voltar
+              {t('common.back')}
             </Button>
 
             <Button
@@ -176,7 +178,7 @@ export const HelpPage: React.FC = () => {
               leftIcon={<Volume2 size={18} className={isSpeaking ? 'animate-bounce text-amber-400' : ''} />}
               className="bg-white/10 hover:bg-white/20 text-white border-white/20 shrink-0"
             >
-              {isSpeaking ? 'A falar...' : 'Ouvir Guia Rápido'}
+              {isSpeaking ? '...' : 'Briefing'}
             </Button>
           </div>
         </div>

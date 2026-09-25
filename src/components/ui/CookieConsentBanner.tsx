@@ -1,11 +1,13 @@
 import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { Cookie, ShieldCheck, Check, X } from 'lucide-react';
+import { useTranslation } from '../../i18n';
 
 const STORAGE_KEY = 'nexo_cookie_consent';
 
 export const CookieConsentBanner: React.FC = () => {
   const [isVisible, setIsVisible] = useState(false);
+  const { t } = useTranslation();
 
   useEffect(() => {
     const consent = localStorage.getItem(STORAGE_KEY);
@@ -38,50 +40,50 @@ export const CookieConsentBanner: React.FC = () => {
               <Cookie size={18} />
             </div>
             <div>
-              <h4 className="font-bold text-white text-sm">Privacidade &amp; Cookies</h4>
-              <p className="text-[11px] text-slate-400">Transparência e controlo total dos seus dados</p>
+              <h4 className="font-bold text-white text-sm">{t('legal.cookieConsentTitle')}</h4>
+              <p className="text-[11px] text-slate-400">NEXO Hub</p>
             </div>
           </div>
           <button
             onClick={handleAcceptEssential}
-            className="text-slate-400 hover:text-white transition-colors p-1 rounded-lg"
-            title="Fechar"
-            aria-label="Fechar banner de cookies"
+            className="text-slate-400 hover:text-white transition-colors p-1 rounded-lg cursor-pointer"
+            title={t('common.close')}
+            aria-label={t('common.close')}
           >
             <X size={16} />
           </button>
         </div>
 
         <p className="text-slate-300 leading-relaxed text-xs">
-          O NEXO utiliza armazenamento local e cookies essenciais para autenticação segura com Google/Email e personalização da sua experiência. Não vendemos os seus dados nem usamos rastreadores invasivos de terceiros.
+          {t('legal.cookieConsentText')}
         </p>
 
         <div className="flex flex-wrap items-center gap-2 text-[11px] text-indigo-400">
           <ShieldCheck size={13} className="text-emerald-400 inline" />
-          <span>Em conformidade com RGPD e Google OAuth.</span>
+          <span>RGPD / GDPR.</span>
           <Link to="/privacy" className="underline hover:text-indigo-300 font-semibold">
-            Ler Política
+            {t('legal.privacyTitle')}
           </Link>
           <span>•</span>
           <Link to="/terms" className="underline hover:text-indigo-300 font-semibold">
-            Termos
+            {t('legal.termsTitle')}
           </Link>
         </div>
 
         <div className="flex items-center gap-2 pt-1">
           <button
             onClick={handleAcceptAll}
-            className="flex-1 py-2 px-3 rounded-xl bg-gradient-to-r from-indigo-500 to-purple-600 hover:from-indigo-600 hover:to-purple-700 text-white font-bold text-xs shadow-md transition-all flex items-center justify-center gap-1.5"
+            className="flex-1 py-2 px-3 rounded-xl bg-gradient-to-r from-indigo-500 to-purple-600 hover:from-indigo-600 hover:to-purple-700 text-white font-bold text-xs shadow-md transition-all flex items-center justify-center gap-1.5 cursor-pointer"
           >
             <Check size={14} />
-            <span>Aceitar Todos</span>
+            <span>{t('legal.acceptAllCookies')}</span>
           </button>
 
           <button
             onClick={handleAcceptEssential}
-            className="py-2 px-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 font-medium text-xs border border-slate-700 transition-colors"
+            className="py-2 px-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 font-medium text-xs border border-slate-700 transition-colors cursor-pointer"
           >
-            Apenas Essenciais
+            {t('legal.essentialOnly')}
           </button>
         </div>
 
@@ -91,3 +93,4 @@ export const CookieConsentBanner: React.FC = () => {
 };
 
 export default CookieConsentBanner;
+

@@ -3,14 +3,17 @@ import { Link } from 'react-router-dom';
 import { FileText, ArrowLeft, Shield, Scale, AlertCircle, CheckCircle2, UserCheck, HelpCircle } from 'lucide-react';
 import { HeaderNav } from '../../components/layout/HeaderNav';
 import { FooterSection } from '../landing/components/FooterSection';
+import { useTranslation } from '../../i18n';
 
 export const TermsOfServicePage: React.FC = () => {
+  const { t } = useTranslation();
+
   useEffect(() => {
     window.scrollTo(0, 0);
-    document.title = 'Termos de Serviço | NEXO Hub Digital';
+    document.title = 'Termos de Serviço | NEXO';
   }, []);
 
-  const lastUpdated = '10 de Setembro de 2026';
+  const lastUpdated = '2026';
 
   return (
     <div className="min-h-screen flex flex-col bg-slate-950 text-slate-100 selection:bg-indigo-500 selection:text-white">
@@ -24,7 +27,7 @@ export const TermsOfServicePage: React.FC = () => {
             className="inline-flex items-center gap-2 text-sm text-indigo-400 hover:text-indigo-300 transition-colors group"
           >
             <ArrowLeft size={16} className="group-hover:-translate-x-1 transition-transform" />
-            <span>Voltar à Página Principal</span>
+            <span>{t('common.back')}</span>
           </Link>
         </div>
 
@@ -34,11 +37,11 @@ export const TermsOfServicePage: React.FC = () => {
           
           <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-indigo-500/20 text-indigo-300 text-xs font-semibold uppercase tracking-wider border border-indigo-500/30 mb-4">
             <Scale size={14} className="text-indigo-400" />
-            <span>Acordo de Utilização</span>
+            <span>{t('legal.termsTitle')}</span>
           </div>
 
           <h1 className="text-3xl sm:text-5xl font-black text-white tracking-tight mb-4">
-            Termos de Serviço
+            {t('legal.termsTitle')}
           </h1>
           
           <p className="text-base sm:text-lg text-slate-300 max-w-3xl leading-relaxed">

@@ -10,6 +10,7 @@ import { ApiIntegrationsTab } from './components/ApiIntegrationsTab';
 import { SystemMetricsTab } from './components/SystemMetricsTab';
 import { UserManagementTab } from './components/UserManagementTab';
 import { FeatureFlagsTab } from './components/FeatureFlagsTab';
+import { useTranslation } from '../../i18n';
 
 type AdminTab = 'ai' | 'apis' | 'metrics' | 'users' | 'flags';
 
@@ -17,6 +18,7 @@ export const AdminPage: React.FC = () => {
   const [activeTab, setActiveTab] = useState<AdminTab>('ai');
   const navigate = useNavigate();
   const { isAdmin, loading } = useAuth();
+  const { t } = useTranslation();
 
   if (loading) {
     return (
@@ -40,7 +42,7 @@ export const AdminPage: React.FC = () => {
             <button
               onClick={() => navigate('/app')}
               className="p-2 rounded-xl text-slate-500 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors mr-1"
-              title="Voltar ao Painel Principal"
+              title={t('common.back')}
             >
               <ArrowLeft size={20} />
             </button>
@@ -48,18 +50,18 @@ export const AdminPage: React.FC = () => {
               <ShieldCheck size={24} />
             </div>
             <h1 className="text-2xl sm:text-3xl font-black text-slate-900 dark:text-white tracking-tight">
-              Painel de Administração Global
+              {t('admin.title')}
             </h1>
           </div>
           <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400 pl-12">
-            Centro de controlo avançado para gestão de Inteligências Artificiais, APIs externas, métricas e utilizadores.
+            {t('admin.subtitle')}
           </p>
         </div>
 
         <div className="flex items-center gap-2 pl-12 sm:pl-0">
           <span className="px-3 py-1 rounded-full bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 font-extrabold text-xs border border-emerald-500/20 flex items-center gap-1.5">
             <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
-            Admin Master Autenticado
+            NEXO Admin
           </span>
         </div>
       </div>

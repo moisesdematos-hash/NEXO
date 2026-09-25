@@ -2,9 +2,11 @@ import React from 'react';
 import { WifiOff, RefreshCw, CheckCircle2, AlertTriangle } from 'lucide-react';
 import { useNetworkStatus } from '../../hooks/useNetworkStatus';
 import { syncEngine } from '../../services/syncEngine';
+import { useTranslation } from '../../i18n';
 
 export const ConnectivityBanner: React.FC = () => {
   const { isOnline, status, pendingCount, syncError } = useNetworkStatus();
+  const { t } = useTranslation();
 
   if (isOnline && status === 'online' && pendingCount === 0 && !syncError) {
     return null; // Hidden when completely online & synced
@@ -30,7 +32,7 @@ export const ConnectivityBanner: React.FC = () => {
           <>
             <WifiOff className="w-4 h-4 text-amber-600 dark:text-amber-400 shrink-0" aria-hidden="true" />
             <span>
-              <strong>Modo Offline</strong> — {pendingCount > 0 ? `${pendingCount} alterações salvas localmente ·` : ''} serão sincronizadas quando voltares a estar online.
+              <strong>{t('common.offlineMode')}</strong> — {pendingCount > 0 ? `${pendingCount} ${t('common.pendingSync')} · ` : ''}{t('landing.featureOfflineDesc')}
             </span>
           </>
         )}
@@ -39,7 +41,7 @@ export const ConnectivityBanner: React.FC = () => {
           <>
             <RefreshCw className="w-4 h-4 text-blue-600 dark:text-blue-400 animate-spin shrink-0" aria-hidden="true" />
             <span>
-              <strong>A sincronizar...</strong> {pendingCount > 0 ? `(${pendingCount} pendentes)` : ''}
+              <strong>{t('common.syncing')}</strong> {pendingCount > 0 ? `(${pendingCount} ${t('common.pending')})` : ''}
             </span>
           </>
         )}
@@ -48,7 +50,7 @@ export const ConnectivityBanner: React.FC = () => {
           <>
             <AlertTriangle className="w-4 h-4 text-red-600 dark:text-red-400 shrink-0" aria-hidden="true" />
             <span>
-              <strong>Erro na sincronização:</strong> {syncError}
+              <strong>{t('common.error')}:</strong> {syncError}
             </span>
           </>
         )}
@@ -56,7 +58,7 @@ export const ConnectivityBanner: React.FC = () => {
         {isOnline && status === 'online' && pendingCount === 0 && !syncError && (
           <>
             <CheckCircle2 className="w-4 h-4 text-emerald-600 dark:text-emerald-400 shrink-0" aria-hidden="true" />
-            <span>Tudo sincronizado com sucesso.</span>
+            <span>{t('common.synced')}</span>
           </>
         )}
       </div>
@@ -64,12 +66,13 @@ export const ConnectivityBanner: React.FC = () => {
       {isOnline && (status === 'syncing' || syncError || pendingCount > 0) && (
         <button
           onClick={() => syncEngine.syncPendingMutations()}
-          className="ml-3 underline hover:no-underline font-semibold text-xs min-h-[36px] px-2 focus:outline-none focus:ring-2 focus:ring-blue-500 rounded"
-          aria-label="Sincronizar dados agora"
+          className="ml-3 underline hover:no-underline font-semibold text-xs min-h-[36px] px-2 focus:outline-none focus:ring-2 focus:ring-blue-500 rounded cursor-pointer"
+          aria-label={t('common.syncing')}
         >
-          Sincronizar agora
+          {t('common.update')}
         </button>
       )}
     </div>
   );
 };
+

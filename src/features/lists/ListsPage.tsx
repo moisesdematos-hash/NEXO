@@ -15,6 +15,7 @@ import { ErrorState } from '../../components/ui/ErrorState';
 import { useToast } from '../../components/ui/Toast';
 import { ListFormModal, LIST_CATEGORIES } from './components/ListFormModal';
 import { ListRow } from '../../services/listsService';
+import { useTranslation } from '../../i18n';
 
 interface ListCardProps {
   list: ListRow;
@@ -300,6 +301,7 @@ export const ListsPage: React.FC = () => {
   const navigate = useNavigate();
   const { lists, isLoading, isError, refetch, createList, deleteList } = useLists();
   const { showToast } = useToast();
+  const { t } = useTranslation();
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [selectedCategory, setSelectedCategory] = useState<string>('all');
   const [isCustomizing, setIsCustomizing] = useState(false);
@@ -386,15 +388,15 @@ export const ListsPage: React.FC = () => {
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6 relative z-10">
           <div className="space-y-2">
             <Badge variant="primary" className="bg-indigo-500/30 text-indigo-200 border-indigo-400/30">
-              Organização & Checklists
+              {t('lists.title')}
             </Badge>
 
             <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight">
-              As Minhas Listas & Checklists
+              {t('lists.title')}
             </h1>
 
             <p className="text-sm text-indigo-200/80">
-              {lists.length} listas ativas • Compras, viagens e materiais essenciais
+              {lists.length} {t('lists.subtitle')}
             </p>
           </div>
 
@@ -406,7 +408,7 @@ export const ListsPage: React.FC = () => {
               leftIcon={<ArrowLeft size={18} />}
               className="bg-white/10 hover:bg-white/20 text-white border-white/20 font-bold"
             >
-              Voltar
+              {t('common.back')}
             </Button>
 
             <Button
@@ -416,7 +418,7 @@ export const ListsPage: React.FC = () => {
               leftIcon={<Volume2 size={18} className={isSpeaking ? 'animate-bounce text-amber-400' : ''} />}
               className="bg-white/10 hover:bg-white/20 text-white border-white/20"
             >
-              {isSpeaking ? 'A falar...' : 'Briefing de Voz'}
+              {isSpeaking ? '...' : 'Briefing'}
             </Button>
 
             <Button
@@ -426,7 +428,7 @@ export const ListsPage: React.FC = () => {
               leftIcon={<Settings size={18} />}
               className="bg-white/10 hover:bg-white/20 text-white border-white/20"
             >
-              Preferências
+              {t('nav.settings')}
             </Button>
 
             <Button
@@ -434,9 +436,8 @@ export const ListsPage: React.FC = () => {
               variant="primary"
               size="md"
               leftIcon={<Plus size={20} />}
-              className="bg-indigo-500 hover:bg-indigo-600 text-white border-none shadow-lg shadow-indigo-500/30"
             >
-              Nova Lista
+              {t('lists.createList')}
             </Button>
           </div>
         </div>

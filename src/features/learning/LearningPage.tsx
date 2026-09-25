@@ -42,6 +42,7 @@ import { FlashcardsModal } from './components/FlashcardsModal';
 import { LessonModal } from './components/LessonModal';
 import { learningService, LearningObjectiveRow, LearningPlanRow } from '../../services/learningService';
 import { knowledgeReuseService, VERIFIED_COURSE_TEMPLATES } from '../../services/knowledgeReuseService';
+import { useTranslation } from '../../i18n';
 
 interface LearningPreferences {
   showTutorBriefing: boolean;
@@ -459,6 +460,7 @@ export const LearningPage: React.FC = () => {
   const queryClient = useQueryClient();
   const { objectives, isLoading, isError, refetch, createObjective, deleteObjective } = useLearning();
   const { showToast } = useToast();
+  const { t } = useTranslation();
 
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [isCustomizeOpen, setIsCustomizeOpen] = useState(false);
@@ -649,10 +651,10 @@ export const LearningPage: React.FC = () => {
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
           <h1 className="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white tracking-tight">
-            Aprender & Planos de Estudo
+            {t('learning.title')}
           </h1>
           <p className="text-sm text-slate-500 dark:text-slate-400 mt-0.5">
-            Organize o seu conhecimento em etapas, roteiros com IA e módulos práticos.
+            {t('learning.subtitle')}
           </p>
         </div>
 
@@ -663,7 +665,7 @@ export const LearningPage: React.FC = () => {
             size="md"
             leftIcon={<ArrowLeft size={18} />}
           >
-            Voltar
+            {t('common.back')}
           </Button>
           <Button
             variant="outline"
@@ -672,7 +674,7 @@ export const LearningPage: React.FC = () => {
             leftIcon={<SlidersHorizontal size={15} />}
             className="text-xs"
           >
-            Personalizar
+            {t('nav.settings')}
           </Button>
           <Button
             onClick={() => setIsModalOpen(true)}
@@ -680,7 +682,7 @@ export const LearningPage: React.FC = () => {
             size="md"
             leftIcon={<Plus size={20} />}
           >
-            Novo Tema de Estudo
+            {t('learning.newCourse')}
           </Button>
         </div>
       </div>

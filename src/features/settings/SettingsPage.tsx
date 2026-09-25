@@ -2,11 +2,12 @@ import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { 
   User as UserIcon, Moon, Sun, Eye, Volume2, Bell, Database, 
-  Download, Trash2, LogOut, Check, Sparkles, Smartphone, VolumeX, ArrowLeft
+  Download, Trash2, LogOut, Check, Sparkles, Smartphone, VolumeX, ArrowLeft, Globe
 } from 'lucide-react';
 import { useAuth } from '../../context/AuthContext';
 import { useTheme } from '../../context/ThemeContext';
 import { useAccessibility } from '../../context/AccessibilityContext';
+import { useTranslation, LanguageSelector } from '../../i18n';
 import { useToast } from '../../components/ui/Toast';
 import { Card } from '../../components/ui/Card';
 import { Button } from '../../components/ui/Button';
@@ -20,6 +21,7 @@ export const SettingsPage: React.FC = () => {
   const { user, profile, isGuest, signOut, refreshProfile } = useAuth();
   const { theme, toggleTheme, isSimpleMode, toggleSimpleMode } = useTheme();
   const { fontScale, increaseFontScale, decreaseFontScale, resetFontScale } = useAccessibility();
+  const { t } = useTranslation();
   const { showToast } = useToast();
 
   // Profile Edit State
@@ -70,7 +72,7 @@ export const SettingsPage: React.FC = () => {
   const handleUpdateProfile = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!fullName.trim()) {
-      showToast('Por favor introduza o seu nome.', 'error');
+      showToast(t('common.required'), 'error');
       return;
     }
 
@@ -84,12 +86,12 @@ export const SettingsPage: React.FC = () => {
 
         if (error) throw error;
         await refreshProfile();
-        showToast('Perfil actualizado com sucesso!', 'success');
+        showToast(t('common.updated'), 'success');
       } else {
-        showToast('Perfil em modo visitante guardado localmente.', 'info');
+        showToast(t('common.guestNotice'), 'info');
       }
     } catch {
-      showToast('Erro ao actualizar perfil.', 'error');
+      showToast(t('common.error'), 'error');
     } finally {
       setIsUpdatingProfile(false);
     }
@@ -98,24 +100,24 @@ export const SettingsPage: React.FC = () => {
   // Notification Permissions
   const handleRequestNotifications = async () => {
     if (!('Notification' in window)) {
-      showToast('Notificações não são suportadas neste navegador.', 'error');
+      showToast(t('common.info'), 'error');
       return;
     }
 
     const permission = await Notification.requestPermission();
     if (permission === 'granted') {
-      showToast('Notificações ativadas com sucesso!', 'success');
+      showToast(t('common.success'), 'success');
       setDailyReminder(true);
       localStorage.setItem('nexo_daily_reminder', 'true');
     } else {
-      showToast('Permissão de notificações negada.', 'info');
+      showToast(t('common.info'), 'info');
     }
   };
 
   // Export Data JSON
   const handleExportData = async () => {
     try {
-      showToast('A preparar ficheiro de dados...', 'info');
+      showToast(t('common.loading'), 'info');
 
       let userTasks = [];
       let userGoals = [];
@@ -165,21 +167,21 @@ export const SettingsPage: React.FC = () => {
       document.body.removeChild(a);
       URL.revokeObjectURL(url);
 
-      showToast('Dados exportados com sucesso!', 'success');
+      showToast(t('common.success'), 'success');
     } catch {
-      showToast('Erro ao exportar dados.', 'error');
+      showToast(t('common.error'), 'error');
     }
   };
 
   // Clear Local Cache
   const handleClearCache = async () => {
-    if (!window.confirm('Tem a certeza que deseja limpar os dados em cache local?')) return;
+    if (!window.confirm(t('settings.clearLocalDataConfirm'))) return;
     try {
       await offlineStore.clearAllOfflineData();
       setPendingOfflineCount(0);
-      showToast('Cache local limpa com sucesso.', 'success');
+      showToast(t('common.success'), 'success');
     } catch {
-      showToast('Erro ao limpar cache.', 'error');
+      showToast(t('common.error'), 'error');
     }
   };
 
@@ -206,18 +208,18 @@ export const SettingsPage: React.FC = () => {
                 NEXO System v2.5.0
               </Badge>
               {isGuest ? (
-                <Badge variant="warning">Sessão Convidado</Badge>
+                <Badge variant="warning">{t('common.guest')}</Badge>
               ) : (
-                <Badge variant="success">Conta Ativa</Badge>
+                <Badge variant="success">{t('common.activeTasks') || 'Conta Ativa'}</Badge>
               )}
             </div>
 
             <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight">
-              Definições & Acessibilidade
+              {t('settings.title')}
             </h1>
 
             <p className="text-sm text-indigo-200/80">
-              Personalize o tema, voz do assistente, acessibilidade e gestão da sua conta
+              {t('settings.subtitle')}
             </p>
           </div>
 
@@ -227,9 +229,9 @@ export const SettingsPage: React.FC = () => {
               variant="outline"
               size="md"
               leftIcon={<ArrowLeft size={18} />}
-              className="bg-white/10 hover:bg-white/20 text-white border-white/20 font-bold"
+              className="bg-white/10 hover:bg-white/20 text-white border-white/20 font-bold cursor-pointer"
             >
-              Voltar
+              {t('common.back')}
             </Button>
 
             <Button
@@ -237,9 +239,9 @@ export const SettingsPage: React.FC = () => {
               variant="outline"
               size="md"
               leftIcon={<LogOut size={18} />}
-              className="bg-white/10 hover:bg-rose-600 hover:border-rose-600 text-white border-white/20 transition-all"
+              className="bg-white/10 hover:bg-rose-600 hover:border-rose-600 text-white border-white/20 transition-all cursor-pointer"
             >
-              Terminar Sessão
+              {t('common.logout')}
             </Button>
           </div>
         </div>
@@ -251,6 +253,25 @@ export const SettingsPage: React.FC = () => {
         {/* Coluna 1 & 2: Definições Principais */}
         <div className="lg:col-span-2 space-y-6">
 
+          {/* 0. Idioma & Região (Destaque Principal) */}
+          <Card variant="default" padding="md" className="space-y-4 border-indigo-200 dark:border-indigo-900">
+            <div className="flex items-center gap-3 border-b border-slate-100 dark:border-slate-800 pb-3">
+              <div className="p-2.5 rounded-2xl bg-indigo-50 dark:bg-indigo-950/60 text-indigo-600 dark:text-indigo-400">
+                <Globe size={22} />
+              </div>
+              <div>
+                <h3 className="font-extrabold text-base text-slate-900 dark:text-white">
+                  {t('settings.languageSection')}
+                </h3>
+                <p className="text-xs text-slate-500 dark:text-slate-400">
+                  {t('settings.languageDesc')}
+                </p>
+              </div>
+            </div>
+
+            <LanguageSelector variant="full" />
+          </Card>
+
           {/* 1. Perfil do Utilizador */}
           <Card variant="default" padding="md" className="space-y-4">
             <div className="flex items-center gap-3 border-b border-slate-100 dark:border-slate-800 pb-3">
@@ -259,18 +280,18 @@ export const SettingsPage: React.FC = () => {
               </div>
               <div>
                 <h3 className="font-extrabold text-base text-slate-900 dark:text-white">
-                  Perfil de Utilizador
+                  {t('settings.profileSection')}
                 </h3>
                 <p className="text-xs text-slate-500 dark:text-slate-400">
-                  Gerencie as suas informações pessoais de identificação.
+                  {t('auth.fullNameLabel')} & {t('auth.emailLabel')}
                 </p>
               </div>
             </div>
 
             <form onSubmit={handleUpdateProfile} className="space-y-4">
               <Input
-                label="Nome Completo"
-                placeholder="O seu nome..."
+                label={t('settings.fullNameLabel')}
+                placeholder="Ex: Maria Santos"
                 value={fullName}
                 onChange={(e) => setFullName(e.target.value)}
               />
@@ -278,24 +299,24 @@ export const SettingsPage: React.FC = () => {
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
                 <div>
                   <label className="block font-bold text-slate-700 dark:text-slate-300 mb-1">
-                    Email Associado
+                    {t('settings.emailLabel')}
                   </label>
                   <input
                     type="text"
                     disabled
-                    value={user?.email || 'Sessão Convidado (Local)'}
+                    value={user?.email || t('common.guest')}
                     className="w-full px-3 py-2 rounded-xl bg-slate-100 dark:bg-slate-800/60 text-slate-500 dark:text-slate-400 border border-slate-200 dark:border-slate-700"
                   />
                 </div>
 
                 <div>
                   <label className="block font-bold text-slate-700 dark:text-slate-300 mb-1">
-                    ID da Conta
+                    ID
                   </label>
                   <input
                     type="text"
                     disabled
-                    value={user?.id ? `${user.id.substring(0, 12)}...` : 'Local Guest'}
+                    value={user?.id ? `${user.id.substring(0, 12)}...` : 'Local'}
                     className="w-full px-3 py-2 rounded-xl bg-slate-100 dark:bg-slate-800/60 text-slate-500 dark:text-slate-400 border border-slate-200 dark:border-slate-700 font-mono"
                   />
                 </div>
@@ -309,7 +330,7 @@ export const SettingsPage: React.FC = () => {
                   isLoading={isUpdatingProfile}
                   leftIcon={<Check size={16} />}
                 >
-                  Guardar Alterações do Perfil
+                  {t('settings.updateProfileButton')}
                 </Button>
               </div>
             </form>
@@ -323,10 +344,10 @@ export const SettingsPage: React.FC = () => {
               </div>
               <div>
                 <h3 className="font-extrabold text-base text-slate-900 dark:text-white">
-                  Aparência & Visual
+                  {t('settings.appearanceSection')}
                 </h3>
                 <p className="text-xs text-slate-500 dark:text-slate-400">
-                  Ajuste o modo escuro, contraste e paleta de cores.
+                  {t('settings.themeLabel')}
                 </p>
               </div>
             </div>
@@ -338,24 +359,24 @@ export const SettingsPage: React.FC = () => {
               <div className="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-100 dark:border-slate-800 flex items-center justify-between">
                 <div>
                   <span className="block text-xs font-bold text-slate-900 dark:text-white">
-                    Modo Escuro (Dark Mode)
+                    {t('settings.themeLabel')}
                   </span>
                   <span className="text-[11px] text-slate-500 dark:text-slate-400">
-                    {theme === 'dark' ? 'Ativado' : 'Desativado'}
+                    {theme === 'dark' ? t('common.darkMode') : t('common.lightMode')}
                   </span>
                 </div>
 
                 <button
                   type="button"
                   onClick={toggleTheme}
-                  className={`p-2.5 rounded-2xl font-bold transition-all flex items-center gap-2 text-xs border ${
+                  className={`p-2.5 rounded-2xl font-bold transition-all flex items-center gap-2 text-xs border cursor-pointer ${
                     theme === 'dark'
                       ? 'bg-indigo-600 text-white border-indigo-600 shadow-md shadow-indigo-600/30'
                       : 'bg-white text-slate-700 border-slate-300 hover:bg-slate-100'
                   }`}
                 >
                   {theme === 'dark' ? <Moon size={16} /> : <Sun size={16} />}
-                  <span>{theme === 'dark' ? 'Escuro' : 'Claro'}</span>
+                  <span>{theme === 'dark' ? t('common.darkMode') : t('common.lightMode')}</span>
                 </button>
               </div>
 
@@ -363,10 +384,10 @@ export const SettingsPage: React.FC = () => {
               <div className="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-100 dark:border-slate-800 flex items-center justify-between">
                 <div>
                   <span className="block text-xs font-bold text-slate-900 dark:text-white">
-                    Modo Simples (Alto Contraste)
+                    {t('settings.simpleModeLabel')}
                   </span>
                   <span className="text-[11px] text-slate-500 dark:text-slate-400">
-                    Fontes grandes e alto contraste
+                    {t('settings.simpleModeDesc')}
                   </span>
                 </div>
 
@@ -374,7 +395,7 @@ export const SettingsPage: React.FC = () => {
                   type="checkbox"
                   checked={isSimpleMode}
                   onChange={toggleSimpleMode}
-                  className="w-5 h-5 text-indigo-600 rounded focus:ring-indigo-500"
+                  className="w-5 h-5 text-indigo-600 rounded focus:ring-indigo-500 cursor-pointer"
                 />
               </div>
 
@@ -383,7 +404,7 @@ export const SettingsPage: React.FC = () => {
             {/* Paleta de Cores de Destaque */}
             <div className="space-y-2 pt-2">
               <label className="block text-xs font-bold text-slate-700 dark:text-slate-300">
-                Cor de Destaque Principal
+                {t('students.color')}
               </label>
               <div className="flex flex-wrap gap-3">
                 {accentColors.map((color) => (
@@ -393,9 +414,9 @@ export const SettingsPage: React.FC = () => {
                     onClick={() => {
                       setAccentColor(color.id);
                       localStorage.setItem('nexo_accent_color', color.id);
-                      showToast(`Cor de destaque alterada para ${color.label}!`, 'info');
+                      showToast(`${t('common.updated')}: ${color.label}`, 'info');
                     }}
-                    className={`px-3 py-2 rounded-xl text-xs font-bold text-white transition-all flex items-center gap-2 border ${color.bg} ${
+                    className={`px-3 py-2 rounded-xl text-xs font-bold text-white transition-all flex items-center gap-2 border cursor-pointer ${color.bg} ${
                       accentColor === color.id ? 'ring-2 ring-offset-2 ring-indigo-500 scale-105 shadow-md' : 'opacity-80 hover:opacity-100'
                     }`}
                   >
@@ -416,10 +437,10 @@ export const SettingsPage: React.FC = () => {
               </div>
               <div>
                 <h3 className="font-extrabold text-base text-slate-900 dark:text-white">
-                  Acessibilidade & Voz do Assistente `@nexo`
+                  {t('settings.fontSizeLabel')} & {t('settings.soundAndVoiceSection')}
                 </h3>
                 <p className="text-xs text-slate-500 dark:text-slate-400">
-                  Escala de texto, velocidad da fala e redução de animações.
+                  {t('settings.voiceRateLabel')}
                 </p>
               </div>
             </div>
@@ -430,7 +451,7 @@ export const SettingsPage: React.FC = () => {
               <div className="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-100 dark:border-slate-800 space-y-2">
                 <div className="flex items-center justify-between">
                   <span className="text-xs font-bold text-slate-900 dark:text-white">
-                    Tamanho do Texto Global ({Math.round(fontScale * 100)}%)
+                    {t('settings.fontSizeLabel')} ({Math.round(fontScale * 100)}%)
                   </span>
 
                   <div className="flex items-center gap-1.5">
@@ -452,21 +473,20 @@ export const SettingsPage: React.FC = () => {
                 <div className="flex items-center justify-between">
                   <span className="text-xs font-bold text-slate-900 dark:text-white flex items-center gap-1.5">
                     <Volume2 size={16} className="text-indigo-500" />
-                    Velocidade de Fala da Voz IA ({voiceRate}x)
+                    {t('settings.voiceRateLabel')} ({voiceRate}x)
                   </span>
 
                   <button
                     type="button"
                     onClick={() => {
                       if (!('speechSynthesis' in window)) return;
-                      const ut = new SpeechSynthesisUtterance("Esta é a velocidade de fala configurada no Nexo.");
-                      ut.lang = 'pt-PT';
+                      const ut = new SpeechSynthesisUtterance("NEXO Digital Hub");
                       ut.rate = voiceRate;
                       window.speechSynthesis.speak(ut);
                     }}
-                    className="text-xs font-extrabold text-indigo-600 dark:text-indigo-400 hover:underline"
+                    className="text-xs font-extrabold text-indigo-600 dark:text-indigo-400 hover:underline cursor-pointer"
                   >
-                    Testar Voz 🔊
+                    🔊 Test
                   </button>
                 </div>
 
@@ -485,9 +505,9 @@ export const SettingsPage: React.FC = () => {
                 />
 
                 <div className="flex justify-between text-[10px] text-slate-400">
-                  <span>Lento (0.75x)</span>
-                  <span>Normal (1.0x)</span>
-                  <span>Rápido (1.5x)</span>
+                  <span>0.75x</span>
+                  <span>1.0x</span>
+                  <span>1.5x</span>
                 </div>
               </div>
 
@@ -495,10 +515,10 @@ export const SettingsPage: React.FC = () => {
               <div className="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-100 dark:border-slate-800 flex items-center justify-between">
                 <div>
                   <span className="block text-xs font-bold text-slate-900 dark:text-white">
-                    Reduzir Animações & Efeitos Visuais
+                    {t('settings.simpleModeDesc')}
                   </span>
                   <span className="text-[11px] text-slate-500 dark:text-slate-400">
-                    Ideal para economizar bateria e suavizar transições
+                    {t('common.info')}
                   </span>
                 </div>
 
@@ -508,9 +528,9 @@ export const SettingsPage: React.FC = () => {
                   onChange={(e) => {
                     setReduceMotion(e.target.checked);
                     localStorage.setItem('nexo_reduce_motion', String(e.target.checked));
-                    showToast(e.target.checked ? 'Animações reduzidas.' : 'Animações ativadas.', 'info');
+                    showToast(t('common.saved'), 'info');
                   }}
-                  className="w-5 h-5 text-indigo-600 rounded focus:ring-indigo-500"
+                  className="w-5 h-5 text-indigo-600 rounded focus:ring-indigo-500 cursor-pointer"
                 />
               </div>
 
@@ -530,37 +550,37 @@ export const SettingsPage: React.FC = () => {
               </div>
               <div>
                 <h3 className="font-extrabold text-base text-slate-900 dark:text-white">
-                  Notificações & Alertas
+                  {t('settings.notificationsSection')}
                 </h3>
                 <p className="text-xs text-slate-500 dark:text-slate-400">
-                  Sons e avisos do sistema.
+                  {t('settings.soundEffectsLabel')}
                 </p>
               </div>
             </div>
 
             <div className="space-y-3">
               <div className="flex items-center justify-between text-xs">
-                <span className="font-bold text-slate-800 dark:text-slate-200">Efeitos Sonoros de Sucesso</span>
+                <span className="font-bold text-slate-800 dark:text-slate-200">{t('settings.soundEffectsLabel')}</span>
                 <button
                   onClick={() => {
                     setSoundEffects(!soundEffects);
                     localStorage.setItem('nexo_sound_effects', String(!soundEffects));
                   }}
-                  className="p-1.5 rounded-lg text-slate-400 hover:text-indigo-600"
+                  className="p-1.5 rounded-lg text-slate-400 hover:text-indigo-600 cursor-pointer"
                 >
                   {soundEffects ? <Volume2 size={18} className="text-indigo-600" /> : <VolumeX size={18} />}
                 </button>
               </div>
 
               <div className="flex items-center justify-between text-xs pt-2 border-t border-slate-100 dark:border-slate-800">
-                <span className="font-bold text-slate-800 dark:text-slate-200">Lembrete Diário no Navegador</span>
+                <span className="font-bold text-slate-800 dark:text-slate-200">{t('settings.dailyReminderLabel')}</span>
                 <Button
                   onClick={handleRequestNotifications}
                   variant="outline"
                   size="sm"
                   leftIcon={<Smartphone size={14} />}
                 >
-                  {dailyReminder ? 'Ativado' : 'Ativar'}
+                  {dailyReminder ? t('common.completed') : t('settings.requestPermissionButton')}
                 </Button>
               </div>
             </div>
@@ -574,10 +594,10 @@ export const SettingsPage: React.FC = () => {
               </div>
               <div>
                 <h3 className="font-extrabold text-base text-slate-900 dark:text-white">
-                  Dados & Backup
+                  {t('settings.dataSection')}
                 </h3>
                 <p className="text-xs text-slate-500 dark:text-slate-400">
-                  Exportação de dados e cache.
+                  {t('settings.exportDataDesc')}
                 </p>
               </div>
             </div>
@@ -585,13 +605,13 @@ export const SettingsPage: React.FC = () => {
             <div className="space-y-3">
               <div className="p-3 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-100 dark:border-slate-800 space-y-1">
                 <div className="flex items-center justify-between text-xs">
-                  <span className="font-bold text-slate-700 dark:text-slate-300">Alterações Pendentes Offline</span>
+                  <span className="font-bold text-slate-700 dark:text-slate-300">{t('common.pendingSync')}</span>
                   <Badge variant={pendingOfflineCount > 0 ? 'warning' : 'success'}>
-                    {pendingOfflineCount} pendentes
+                    {pendingOfflineCount} {t('common.pending')}
                   </Badge>
                 </div>
                 <p className="text-[11px] text-slate-500 dark:text-slate-400">
-                  Os seus dados são sincronizados automaticamente assim que recuperar a ligação à Internet.
+                  {t('landing.featureOfflineDesc')}
                 </p>
               </div>
 
@@ -600,9 +620,9 @@ export const SettingsPage: React.FC = () => {
                 variant="secondary"
                 size="md"
                 leftIcon={<Download size={16} />}
-                className="w-full justify-center font-bold"
+                className="w-full justify-center font-bold cursor-pointer"
               >
-                Exportar Todos os Dados (JSON)
+                {t('settings.exportDataButton')}
               </Button>
 
               <Button
@@ -610,9 +630,9 @@ export const SettingsPage: React.FC = () => {
                 variant="outline"
                 size="sm"
                 leftIcon={<Trash2 size={16} />}
-                className="w-full justify-center text-rose-600 hover:text-rose-700 border-rose-200 dark:border-rose-900"
+                className="w-full justify-center text-rose-600 hover:text-rose-700 border-rose-200 dark:border-rose-900 cursor-pointer"
               >
-                Limpar Cache Local
+                {t('settings.clearLocalDataButton')}
               </Button>
             </div>
           </Card>
@@ -621,10 +641,10 @@ export const SettingsPage: React.FC = () => {
           <div className="p-4 rounded-3xl bg-slate-100 dark:bg-slate-800/40 border border-slate-200 dark:border-slate-800 text-center space-y-2">
             <div className="flex items-center justify-center gap-1.5 text-xs font-extrabold text-slate-800 dark:text-slate-200">
               <Sparkles size={16} className="text-indigo-500" />
-              NEXO • Inteligência Familiar & Pessoal
+              {t('settings.versionInfo')}
             </div>
             <p className="text-[11px] text-slate-500 dark:text-slate-400">
-              Versão 2.5.0 • Todos os direitos reservados.
+              {t('landing.footerCopyright')}
             </p>
           </div>
 
@@ -637,3 +657,4 @@ export const SettingsPage: React.FC = () => {
 };
 
 export default SettingsPage;
+

@@ -48,6 +48,7 @@ import { useToast } from '../../components/ui/Toast';
 import { CreateFamilyModal } from './components/CreateFamilyModal';
 import { JoinFamilyModal } from './components/JoinFamilyModal';
 import { FamilyChat } from './components/FamilyChat';
+import { useTranslation } from '../../i18n';
 
 interface FamilyPreferences {
   showBriefing: boolean;
@@ -127,6 +128,7 @@ export const FamilyPage: React.FC = () => {
   const navigate = useNavigate();
   const { family, members, isLoading, isError, refetch, leaveFamily } = useFamily();
   const { showToast } = useToast();
+  const { t } = useTranslation();
 
   const [isCreateOpen, setIsCreateOpen] = useState(false);
   const [isJoinOpen, setIsJoinOpen] = useState(false);
@@ -528,10 +530,10 @@ export const FamilyPage: React.FC = () => {
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
           <h1 className="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white tracking-tight">
-            Grupo Familiar & Casa
+            {t('family.title')}
           </h1>
           <p className="text-sm text-slate-500 dark:text-slate-400 mt-0.5">
-            {family ? family.name : 'Organize a sua vida familiar mantendo a privacidade dos seus dados.'}
+            {family ? family.name : t('family.subtitle')}
           </p>
         </div>
 
@@ -542,7 +544,7 @@ export const FamilyPage: React.FC = () => {
             size="md"
             leftIcon={<ArrowLeft size={18} />}
           >
-            Voltar
+            {t('common.back')}
           </Button>
 
           <Button
@@ -552,16 +554,16 @@ export const FamilyPage: React.FC = () => {
             leftIcon={<SlidersHorizontal size={15} />}
             className="text-xs"
           >
-            Personalizar
+            {t('nav.settings')}
           </Button>
 
           {!family && (
             <>
               <Button onClick={() => setIsJoinOpen(true)} variant="outline" size="md">
-                Inserir Código
+                {t('family.enterInviteCode')}
               </Button>
               <Button onClick={() => setIsCreateOpen(true)} variant="primary" size="md" leftIcon={<Plus size={20} />}>
-                Criar Família
+                {t('family.createFamily')}
               </Button>
             </>
           )}
@@ -571,9 +573,9 @@ export const FamilyPage: React.FC = () => {
       {!family ? (
         <EmptyState
           icon={<Users size={28} />}
-          title="Não pertence a nenhum grupo familiar"
-          description="Crie o seu grupo familiar para ser o Proprietário (Owner) ou junte-se a um grupo existente através de um código de convite."
-          actionLabel="+ Criar Grupo Familiar"
+          title={t('family.myFamily')}
+          description={t('family.subtitle')}
+          actionLabel={`+ ${t('family.createFamily')}`}
           onAction={() => setIsCreateOpen(true)}
         />
       ) : (

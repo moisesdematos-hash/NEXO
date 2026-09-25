@@ -8,6 +8,7 @@ import { ConnectivityBanner } from './ConnectivityBanner';
 import { PWAInstallBanner } from './PWAInstallBanner';
 import { useTheme } from '../../context/ThemeContext';
 import { useAccessibility } from '../../context/AccessibilityContext';
+import { useTranslation, LanguageSelector } from '../../i18n';
 import { ToastProvider } from '../ui/Toast';
 import { useSupabaseRealtime } from '../../hooks/useSupabaseRealtime';
 import { syncEngine } from '../../services/syncEngine';
@@ -17,6 +18,7 @@ import { AIChatDrawer } from '../../features/ai/AIChatDrawer';
 export const AppShell: React.FC = () => {
   const { theme, toggleTheme, isSimpleMode, toggleSimpleMode } = useTheme();
   const { increaseFontScale, resetFontScale } = useAccessibility();
+  const { t } = useTranslation();
   const queryClient = useQueryClient();
   const location = useLocation();
   const navigate = useNavigate();
@@ -35,6 +37,23 @@ export const AppShell: React.FC = () => {
       syncEngine.syncPendingMutations();
     }
   }, [queryClient]);
+
+  const getBreadcrumbTitle = () => {
+    const path = location.pathname.replace('/app/', '').replace('/app', '');
+    if (!path) return t('nav.dashboard');
+    if (path.includes('calendar')) return t('nav.calendar');
+    if (path.includes('learning')) return t('nav.learning');
+    if (path.includes('students')) return t('nav.students');
+    if (path.includes('family')) return t('nav.family');
+    if (path.includes('goals')) return t('nav.goals');
+    if (path.includes('lists')) return t('nav.lists');
+    if (path.includes('tasks')) return t('nav.tasks');
+    if (path.includes('settings')) return t('nav.settings');
+    if (path.includes('help')) return t('nav.help');
+    if (path.includes('manual')) return t('nav.manual');
+    if (path.includes('admin')) return t('nav.admin');
+    return path;
+  };
 
   return (
     <ToastProvider>
@@ -56,17 +75,17 @@ export const AppShell: React.FC = () => {
               {isSubRoute && (
                 <button
                   onClick={() => navigate(-1)}
-                  className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-indigo-50 hover:text-indigo-600 dark:hover:bg-slate-700 dark:hover:text-indigo-400 font-extrabold text-xs transition-all border border-slate-200 dark:border-slate-700 shadow-xs"
-                  title="Voltar para a página anterior"
-                  aria-label="Voltar"
+                  className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-indigo-50 hover:text-indigo-600 dark:hover:bg-slate-700 dark:hover:text-indigo-400 font-extrabold text-xs transition-all border border-slate-200 dark:border-slate-700 shadow-xs cursor-pointer"
+                  title={t('common.back')}
+                  aria-label={t('common.back')}
                 >
                   <ArrowLeft size={16} />
-                  <span>Voltar</span>
+                  <span>{t('common.back')}</span>
                 </button>
               )}
 
               <div className="lg:hidden flex items-center gap-2">
-                <Link to="/" className="flex items-center gap-2" title="Ir para a Página de Boas-Vindas">
+                <Link to="/" className="flex items-center gap-2" title={t('nav.home')}>
                   <div className="w-8 h-8 rounded-lg bg-indigo-600 text-white font-bold text-base flex items-center justify-center">
                     N
                   </div>
@@ -78,46 +97,48 @@ export const AppShell: React.FC = () => {
             {/* Desktop Breadcrumb */}
             <div className="hidden lg:flex items-center gap-2 text-sm font-semibold text-slate-500 dark:text-slate-400">
               <Link to="/app" className="hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">
-                NEXO Hub
+                {t('nav.hub')}
               </Link>
               <span>/</span>
               <span className="text-slate-900 dark:text-white capitalize">
-                {location.pathname.replace('/app/', '').replace('/app', 'Painel Principal')}
+                {getBreadcrumbTitle()}
               </span>
             </div>
 
-            {/* Accessibility & Theme Controls */}
+            {/* Accessibility, Theme & Language Controls */}
             <div className="flex items-center gap-2">
+              <LanguageSelector variant="compact" />
+
               <div className="flex items-center gap-1 bg-slate-100 dark:bg-slate-800 p-1 rounded-xl border border-slate-200 dark:border-slate-700">
                 <button
                   onClick={toggleTheme}
-                  className="p-2 rounded-lg text-slate-700 dark:text-slate-200 hover:bg-white dark:hover:bg-slate-700 transition-colors"
-                  title={theme === 'dark' ? 'Mudar para Modo Claro' : 'Mudar para Modo Escuro'}
-                  aria-label="Alternar Tema Escuro e Claro"
+                  className="p-2 rounded-lg text-slate-700 dark:text-slate-200 hover:bg-white dark:hover:bg-slate-700 transition-colors cursor-pointer"
+                  title={theme === 'dark' ? t('common.lightMode') : t('common.darkMode')}
+                  aria-label={t('common.darkMode')}
                 >
                   {theme === 'dark' ? <Sun size={18} className="text-amber-400" /> : <Moon size={18} className="text-slate-700" />}
                 </button>
 
                 <button
                   onClick={toggleSimpleMode}
-                  className={`p-2 rounded-lg transition-colors flex items-center gap-1 text-xs font-semibold ${
+                  className={`p-2 rounded-lg transition-colors flex items-center gap-1 text-xs font-semibold cursor-pointer ${
                     isSimpleMode
                       ? 'bg-indigo-600 text-white'
                       : 'text-slate-700 dark:text-slate-200 hover:bg-white dark:hover:bg-slate-700'
                   }`}
-                  title="Modo Simplificado"
-                  aria-label="Alternar Modo Simplificado"
+                  title={t('common.simpleMode')}
+                  aria-label={t('common.simpleMode')}
                 >
                   <Sparkles size={16} />
-                  <span className="hidden sm:inline">Simples</span>
+                  <span className="hidden sm:inline">{t('common.simpleMode')}</span>
                 </button>
 
                 <button
                   onClick={increaseFontScale}
                   onDoubleClick={resetFontScale}
-                  className="p-2 rounded-lg text-slate-700 dark:text-slate-200 hover:bg-white dark:hover:bg-slate-700 transition-colors"
-                  title="Aumentar Fonte (+A)"
-                  aria-label="Aumentar Fonte"
+                  className="p-2 rounded-lg text-slate-700 dark:text-slate-200 hover:bg-white dark:hover:bg-slate-700 transition-colors cursor-pointer"
+                  title={t('common.increaseFont')}
+                  aria-label={t('common.increaseFont')}
                 >
                   <Type size={18} />
                 </button>
@@ -145,3 +166,4 @@ export const AppShell: React.FC = () => {
 };
 
 export default AppShell;
+

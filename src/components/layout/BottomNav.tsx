@@ -1,8 +1,10 @@
 import React from 'react';
 import { NavLink } from 'react-router-dom';
 import { LayoutDashboard, Calendar, Users, Settings, BookOpen } from 'lucide-react';
+import { useTranslation } from '../../i18n';
 
 export const BottomNav: React.FC = () => {
+  const { t } = useTranslation();
   const [pulsingTabs, setPulsingTabs] = React.useState<Record<string, boolean>>({});
 
   React.useEffect(() => {
@@ -20,11 +22,11 @@ export const BottomNav: React.FC = () => {
   }, []);
 
   const navItems = [
-    { to: '/app', label: 'Início', icon: <LayoutDashboard size={20} />, end: true },
-    { to: '/app/students', label: 'Estudo', icon: <BookOpen size={20} /> },
-    { to: '/app/calendar', label: 'Agenda', icon: <Calendar size={20} /> },
-    { to: '/app/family', label: 'Família', icon: <Users size={20} /> },
-    { to: '/app/settings', label: 'Perfil', icon: <Settings size={20} /> },
+    { to: '/app', label: t('nav.home'), icon: <LayoutDashboard size={20} />, end: true },
+    { to: '/app/students', label: t('nav.students'), icon: <BookOpen size={20} /> },
+    { to: '/app/calendar', label: t('nav.calendar'), icon: <Calendar size={20} /> },
+    { to: '/app/family', label: t('nav.family'), icon: <Users size={20} /> },
+    { to: '/app/settings', label: t('nav.profile'), icon: <Settings size={20} /> },
   ];
 
   return (
@@ -54,3 +56,4 @@ export const BottomNav: React.FC = () => {
     </nav>
   );
 };
+

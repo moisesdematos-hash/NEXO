@@ -15,6 +15,7 @@ import { ErrorState } from '../../components/ui/ErrorState';
 import { useToast } from '../../components/ui/Toast';
 import { GoalFormModal, GOAL_CATEGORIES } from './components/GoalFormModal';
 import { GoalRow } from '../../services/goalsService';
+import { useTranslation } from '../../i18n';
 
 interface SubStep {
   id: string;
@@ -26,6 +27,7 @@ export const GoalsPage: React.FC = () => {
   const navigate = useNavigate();
   const { goals, isLoading, isError, refetch, updateProgress, toggleComplete, deleteGoal } = useGoals();
   const { showToast } = useToast();
+  const { t, formatNumber } = useTranslation();
 
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [goalToEdit, setGoalToEdit] = useState<GoalRow | null>(null);
@@ -266,19 +268,19 @@ export const GoalsPage: React.FC = () => {
           <div className="space-y-2">
             <div className="flex items-center gap-2">
               <Badge variant="primary" className="bg-indigo-500/30 text-indigo-200 border-indigo-400/30">
-                Nível {currentLevel} • {getLevelTitle(currentLevel)}
+                {t('dashboard.level')} {currentLevel} • {getLevelTitle(currentLevel)}
               </Badge>
               <span className="text-xs font-bold text-amber-400 flex items-center gap-1">
-                <Flame size={14} className="fill-amber-400" /> {totalXP} XP
+                <Flame size={14} className="fill-amber-400" /> {formatNumber(totalXP)} XP
               </span>
             </div>
 
             <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight">
-              Objectivos de Vida & Metas
+              {t('goals.title')}
             </h1>
 
             <p className="text-sm text-indigo-200/80">
-              {completedGoalsCount} de {goals.length} metas concretizadas • {totalSubstepsCompleted} sub-passos concluídos
+              {completedGoalsCount} / {goals.length} • {t('goals.subtitle')}
             </p>
           </div>
 
@@ -290,7 +292,7 @@ export const GoalsPage: React.FC = () => {
               leftIcon={<ArrowLeft size={18} />}
               className="bg-white/10 hover:bg-white/20 text-white border-white/20 font-bold"
             >
-              Voltar
+              {t('common.back')}
             </Button>
 
             <Button
@@ -300,7 +302,7 @@ export const GoalsPage: React.FC = () => {
               leftIcon={<Volume2 size={18} className={isSpeaking ? 'animate-bounce text-amber-400' : ''} />}
               className="bg-white/10 hover:bg-white/20 text-white border-white/20"
             >
-              {isSpeaking ? 'A falar...' : 'Briefing de Voz'}
+              {isSpeaking ? '...' : 'Briefing'}
             </Button>
 
             <Button
@@ -310,7 +312,7 @@ export const GoalsPage: React.FC = () => {
               leftIcon={<Settings size={18} />}
               className="bg-white/10 hover:bg-white/20 text-white border-white/20"
             >
-              Preferências
+              {t('nav.settings')}
             </Button>
 
             <Button
@@ -321,9 +323,8 @@ export const GoalsPage: React.FC = () => {
               variant="primary"
               size="md"
               leftIcon={<Plus size={20} />}
-              className="bg-indigo-500 hover:bg-indigo-600 text-white border-none shadow-lg shadow-indigo-500/30"
             >
-              Novo Objectivo
+              {t('goals.addGoal')}
             </Button>
           </div>
         </div>

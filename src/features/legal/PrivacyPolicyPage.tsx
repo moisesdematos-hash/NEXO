@@ -3,14 +3,17 @@ import { Link } from 'react-router-dom';
 import { ShieldCheck, ArrowLeft, Lock, Database, Sparkles, UserCheck, EyeOff, Globe, Server, CheckCircle2 } from 'lucide-react';
 import { HeaderNav } from '../../components/layout/HeaderNav';
 import { FooterSection } from '../landing/components/FooterSection';
+import { useTranslation } from '../../i18n';
 
 export const PrivacyPolicyPage: React.FC = () => {
+  const { t } = useTranslation();
+
   useEffect(() => {
     window.scrollTo(0, 0);
-    document.title = 'Política de Privacidade | NEXO Hub Digital';
+    document.title = 'Política de Privacidade | NEXO';
   }, []);
 
-  const lastUpdated = '10 de Setembro de 2026';
+  const lastUpdated = '2026';
 
   return (
     <div className="min-h-screen flex flex-col bg-slate-950 text-slate-100 selection:bg-indigo-500 selection:text-white">
@@ -24,7 +27,7 @@ export const PrivacyPolicyPage: React.FC = () => {
             className="inline-flex items-center gap-2 text-sm text-indigo-400 hover:text-indigo-300 transition-colors group"
           >
             <ArrowLeft size={16} className="group-hover:-translate-x-1 transition-transform" />
-            <span>Voltar à Página Principal</span>
+            <span>{t('common.back')}</span>
           </Link>
         </div>
 
@@ -34,11 +37,11 @@ export const PrivacyPolicyPage: React.FC = () => {
           
           <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-indigo-500/20 text-indigo-300 text-xs font-semibold uppercase tracking-wider border border-indigo-500/30 mb-4">
             <ShieldCheck size={14} className="text-emerald-400" />
-            <span>Conformidade RGPD &amp; Google OAuth</span>
+            <span>{t('landing.featureSecurityTitle')}</span>
           </div>
 
           <h1 className="text-3xl sm:text-5xl font-black text-white tracking-tight mb-4">
-            Política de Privacidade
+            {t('legal.privacyTitle')}
           </h1>
           
           <p className="text-base sm:text-lg text-slate-300 max-w-3xl leading-relaxed">

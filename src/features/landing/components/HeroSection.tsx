@@ -6,9 +6,11 @@ import {
   Clock, Flame, Brain
 } from 'lucide-react';
 import { useAuth } from '../../../context/AuthContext';
+import { useTranslation } from '../../../i18n';
 
 export const HeroSection: React.FC = () => {
   const { user } = useAuth();
+  const { t } = useTranslation();
   const [activeTab, setActiveTab] = useState<'family' | 'students' | 'learning' | 'tasks'>('family');
 
   return (
@@ -38,30 +40,30 @@ export const HeroSection: React.FC = () => {
         {/* 3 Pillars Spotlight Badge */}
         <div className="inline-flex flex-wrap items-center justify-center gap-2 px-4 py-2 rounded-full bg-slate-900/90 border border-indigo-500/40 text-indigo-300 font-bold text-xs sm:text-sm mb-6 shadow-xl backdrop-blur-md animate-fade-in ring-1 ring-white/10">
           <span className="flex items-center gap-1 text-amber-300">
-            <Users size={14} /> Família &amp; Finanças
+            <Users size={14} /> {t('landing.featureFamilyTitle')}
           </span>
           <span className="text-slate-600">•</span>
           <span className="flex items-center gap-1 text-cyan-300">
-            <GraduationCap size={14} /> Estudantes &amp; Exames
+            <GraduationCap size={14} /> {t('landing.featureStudyTitle')}
           </span>
           <span className="text-slate-600">•</span>
           <span className="flex items-center gap-1 text-purple-300">
-            <BookOpen size={14} /> Aprender com IA
+            <BookOpen size={14} /> {t('landing.featureAiTitle')}
           </span>
         </div>
 
         {/* Hero Main Headline */}
         <h1 className="text-4xl sm:text-6xl lg:text-7xl font-black tracking-tight leading-[1.1] max-w-5xl mx-auto text-white">
-          A tua Família, os teus Estudos e as tuas Metas.{' '}
+          {t('landing.heroTitlePrefix')}{' '}
           <br className="hidden sm:inline" />
           <span className="bg-gradient-to-r from-indigo-400 via-purple-300 to-amber-300 bg-clip-text text-transparent">
-            Organizados com Inteligência Artificial.
+            {t('landing.heroTitleHighlight')}
           </span>
         </h1>
 
         {/* Subtitle */}
         <p className="mt-6 text-base sm:text-xl text-slate-300 max-w-3xl mx-auto leading-relaxed font-normal">
-          Substitua várias aplicações pagas por uma só: <strong className="text-white">Orçamento e Chat Familiar</strong>, <strong className="text-white">Explicadores e Simuladores para Estudantes</strong>, <strong className="text-white">Cursos Personalizados por IA</strong> e modo <strong className="text-white">100% Offline PWA</strong>.
+          {t('landing.heroSubtitle')}
         </p>
 
         {/* Primary High-Converting CTA Buttons */}
@@ -72,7 +74,7 @@ export const HeroSection: React.FC = () => {
               className="w-full sm:w-auto px-8 py-4 rounded-2xl bg-gradient-to-r from-indigo-600 via-purple-600 to-indigo-600 hover:from-indigo-500 hover:to-purple-500 text-white font-extrabold text-lg shadow-xl shadow-indigo-600/30 hover:shadow-indigo-600/50 hover:scale-[1.02] transition-all flex items-center justify-center gap-3 group border border-white/20"
             >
               <UserCheck size={22} />
-              <span>Abrir o Meu Painel NEXO</span>
+              <span>{t('landing.navDashboard')}</span>
               <ArrowRight size={20} className="group-hover:translate-x-1 transition-transform" />
             </Link>
           ) : (
@@ -81,7 +83,7 @@ export const HeroSection: React.FC = () => {
                 to="/register"
                 className="w-full sm:w-auto px-8 py-4 rounded-2xl bg-gradient-to-r from-indigo-600 via-purple-600 to-indigo-600 hover:from-indigo-500 hover:to-purple-500 text-white font-extrabold text-lg shadow-xl shadow-indigo-600/30 hover:shadow-indigo-600/50 hover:scale-[1.02] transition-all flex items-center justify-center gap-3 group border border-white/20"
               >
-                <span>Criar Conta Gratuita</span>
+                <span>{t('landing.heroCtaStart')}</span>
                 <ArrowRight size={20} className="group-hover:translate-x-1 transition-transform text-amber-300" />
               </Link>
 
@@ -107,7 +109,7 @@ export const HeroSection: React.FC = () => {
                     d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.58l3.99 3.15c.95-2.83 3.6-4.98 6.72-4.98z"
                   />
                 </svg>
-                <span>Entrar com Google</span>
+                <span>{t('landing.navLogin')}</span>
               </Link>
             </>
           )}
@@ -117,11 +119,11 @@ export const HeroSection: React.FC = () => {
         <div className="mt-8 flex flex-wrap items-center justify-center gap-6 text-xs sm:text-sm text-slate-400 font-medium">
           <div className="flex items-center gap-2">
             <CheckCircle2 size={18} className="text-emerald-400" />
-            <span>100% Gratuito</span>
+            <span>{t('common.free')}</span>
           </div>
           <div className="flex items-center gap-2">
             <ShieldCheck size={18} className="text-indigo-400" />
-            <span>Privacidade &amp; RGPD</span>
+            <span>{t('landing.featureSecurityTitle')}</span>
           </div>
           <div className="flex items-center gap-2">
             <Sparkles size={18} className="text-amber-400" />

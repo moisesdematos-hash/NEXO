@@ -8,6 +8,7 @@ import { useNetworkStatus } from '../../hooks/useNetworkStatus';
 import { processFileAttachment, AIAttachment } from '../../utils/fileAttachmentHelper';
 import { aiMemoryService, AIMemoryItem } from '../../services/aiMemoryService';
 import { useToast } from '../../components/ui/Toast';
+import { useTranslation } from '../../i18n';
 
 const INITIAL_WELCOME: AIMessage = {
   id: 'welcome',
@@ -61,6 +62,7 @@ export const AIChatDrawer: React.FC = () => {
   });
 
   const { showToast } = useToast();
+  const { t } = useTranslation();
   const [inputText, setInputText] = useState('');
   const [conversationId, setConversationId] = useState<string | undefined>(undefined);
   const [statusState, setStatusState] = useState<'idle' | 'thinking' | 'executing' | 'error'>('idle');
@@ -576,8 +578,8 @@ export const AIChatDrawer: React.FC = () => {
                 <Bot size={20} className="text-white" />
               </div>
               <div>
-                <h3 className="font-bold text-sm leading-none">Assistente NEXO</h3>
-                <span className="text-[11px] text-slate-400">Inteligência Pessoal</span>
+                <h3 className="font-bold text-sm leading-none">{t('ai.chatTitle')}</h3>
+                <span className="text-[11px] text-slate-400">{t('ai.copilotBadge')}</span>
               </div>
             </div>
 
@@ -622,7 +624,7 @@ export const AIChatDrawer: React.FC = () => {
               </button>
               <button
                 onClick={() => setIsOpen(false)}
-                aria-label="Fechar assistente"
+                aria-label={t('common.close')}
                 className="p-2 hover:bg-slate-800 rounded-lg text-slate-400 hover:text-white transition-colors cursor-pointer"
               >
                 <X size={20} />
@@ -645,7 +647,7 @@ export const AIChatDrawer: React.FC = () => {
           {!isOnline && (
             <div className="bg-amber-500/10 text-amber-900 dark:text-amber-200 px-4 py-2 text-xs flex items-center gap-2 border-b border-amber-500/20">
               <AlertCircle size={14} className="shrink-0" />
-              <span>A IA requer ligação à internet.</span>
+              <span>{t('ai.offlineWarning')}</span>
             </div>
           )}
 

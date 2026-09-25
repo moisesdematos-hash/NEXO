@@ -44,6 +44,7 @@ import { ListFormModal } from '../lists/components/ListFormModal';
 import { OrganizeDayModal } from './components/OrganizeDayModal';
 import { aiService } from '../../services/aiService';
 import { useNetworkStatus } from '../../hooks/useNetworkStatus';
+import { useTranslation } from '../../i18n';
 
 interface WidgetPreferences {
   showBriefing: boolean;
@@ -68,6 +69,7 @@ export const DashboardPage: React.FC = () => {
   const { toggleTask, createTask } = useTasks();
   const { isOnline } = useNetworkStatus();
   const { showToast } = useToast();
+  const { t, language, formatDate } = useTranslation();
 
   const {
     currentFocus,
@@ -137,14 +139,15 @@ export const DashboardPage: React.FC = () => {
       return;
     }
 
-    const topTaskTitle = currentFocus[0]?.title || 'Rever objetivos do dia';
-    const text = `Bom dia ${userName}! Este é o teu NEXO Daily Briefing. ` +
-      `Tens ${pendingTodayCount} tarefas pendentes e ${dayTimeline.length} compromissos agendados. ` +
-      `O teu nível de energia estimado é alto. A tua prioridade número um de hoje é: ${topTaskTitle}. ` +
-      `Mantenha a concentração e bom trabalho!`;
+    const topTaskTitle = currentFocus[0]?.title || t('dashboard.priorityFocus');
+    const speechLang = language === 'en' ? 'en-US' : language === 'es' ? 'es-ES' : language === 'fr' ? 'fr-FR' : 'pt-PT';
+    const text = `${userName}! ` +
+      `NEXO Daily Briefing. ` +
+      `${pendingTodayCount} ${t('common.pending')} & ${dayTimeline.length} ${t('dashboard.upcomingEvents')}. ` +
+      `${t('dashboard.priorityFocus')}: ${topTaskTitle}.`;
 
     const utterance = new SpeechSynthesisUtterance(text);
-    utterance.lang = 'pt-PT';
+    utterance.lang = speechLang;
     utterance.rate = 1.0;
 
     utterance.onend = () => setIsPlayingAudio(false);
@@ -298,23 +301,19 @@ export const DashboardPage: React.FC = () => {
     user?.user_metadata?.full_name ||
     (user?.email ? user.email.split('@')[0] : 'Convidado');
 
-  const hourNow = new Date().getHours();
-  const timeGreeting =
-    hourNow < 12 ? 'Bom dia' : hourNow < 20 ? 'Boa tarde' : 'Boa noite';
-
-  const todayDate = new Intl.DateTimeFormat('pt-PT', {
+  const todayDate = formatDate(new Date(), {
     weekday: 'long',
     day: 'numeric',
     month: 'long',
     year: 'numeric',
-  }).format(new Date());
+  });
 
   const handleTaskToggle = async (id: string, currentStatus: any, title: string) => {
     await toggleTask({ id, currentStatus });
     const isNowCompleted = currentStatus !== 'completed';
     const message = isNowCompleted
-      ? `✓ Tarefa "${title}" marcada como concluída.`
-      : `Tarefa "${title}" reaberta.`;
+      ? `✓ ${title} ${t('common.completed')}.`
+      : `${title} ${t('common.pending')}.`;
     setAnnouncement(message);
   };
 
@@ -323,7 +322,7 @@ export const DashboardPage: React.FC = () => {
     if (!aiPrompt.trim() || aiLoading) return;
 
     if (!isOnline) {
-      setAiResponse('A IA precisa de ligação à internet para responder.');
+      setAiResponse(t('ai.offlineWarning'));
       return;
     }
 
@@ -337,7 +336,7 @@ export const DashboardPage: React.FC = () => {
       setAiPrompt('');
     } catch (err: any) {
       setAiResponse(
-        err.message || 'Ocorreu um erro ao processar o pedido. Tenta novamente.'
+        err.message || t('common.error')
       );
     } finally {
       setAiLoading(false);
@@ -358,17 +357,17 @@ export const DashboardPage: React.FC = () => {
             {todayDate}
           </span>
           <h1 className="text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white tracking-tight mt-1">
-            {timeGreeting}, {userName}!
+            {t('dashboard.welcomeMessage', { name: userName })}
           </h1>
           <p className="text-sm text-slate-600 dark:text-slate-400 mt-1">
-            {progressSummaryText || 'O NEXO ajuda-te a perceber o teu dia, fazer o que importa e preparar o próximo.'}
+            {progressSummaryText || t('dashboard.todayOverview')}
           </p>
         </div>
 
         <div className="flex items-center gap-3 flex-wrap">
           {isGuest && (
             <Badge variant="warning" size="md">
-              Modo Convidado
+              {t('common.guest')}
             </Badge>
           )}
           <Button
@@ -378,7 +377,7 @@ export const DashboardPage: React.FC = () => {
             leftIcon={<SlidersHorizontal size={15} />}
             className="text-xs"
           >
-            Personalizar
+            {t('nav.settings')}
           </Button>
           <Button
             variant="primary"
@@ -386,7 +385,7 @@ export const DashboardPage: React.FC = () => {
             onClick={() => setActiveModal('organize_today')}
             leftIcon={<CalendarDays size={16} />}
           >
-            Organizar o meu dia
+            {t('dashboard.organizeDayButton')}
           </Button>
         </div>
       </div>

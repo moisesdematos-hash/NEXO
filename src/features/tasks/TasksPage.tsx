@@ -13,6 +13,7 @@ import { useToast } from '../../components/ui/Toast';
 import { TaskFormModal } from './components/TaskFormModal';
 import { TaskRow } from '../../services/tasksService';
 import { TaskPriority } from '../../types/database.types';
+import { useTranslation } from '../../i18n';
 
 type TaskFilter = 'all' | 'today' | 'upcoming' | 'overdue' | 'completed';
 type TaskSort = 'dueDate' | 'priority' | 'status';
@@ -21,6 +22,7 @@ export const TasksPage: React.FC = () => {
   const navigate = useNavigate();
   const { tasks, isLoading, isError, refetch, toggleTask, deleteTask } = useTasks();
   const { showToast } = useToast();
+  const { t } = useTranslation();
 
   const [activeFilter, setActiveFilter] = useState<TaskFilter>('all');
   const [sortBy, setSortBy] = useState<TaskSort>('dueDate');
@@ -91,10 +93,10 @@ export const TasksPage: React.FC = () => {
   if (isError) return <ErrorState message="Não foi possível carregar as suas tarefas." onRetry={() => refetch()} />;
 
   const priorityBadges: Record<TaskPriority, { variant: 'default' | 'primary' | 'warning' | 'danger'; label: string }> = {
-    low: { variant: 'default', label: 'Baixa' },
-    medium: { variant: 'primary', label: 'Média' },
-    high: { variant: 'warning', label: 'Alta' },
-    urgent: { variant: 'danger', label: 'Urgente' },
+    low: { variant: 'default', label: t('common.priorityLow') },
+    medium: { variant: 'primary', label: t('common.priorityMedium') },
+    high: { variant: 'warning', label: t('common.priorityHigh') },
+    urgent: { variant: 'danger', label: t('common.priorityUrgent') },
   };
 
   return (
@@ -104,10 +106,10 @@ export const TasksPage: React.FC = () => {
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
           <h1 className="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white tracking-tight">
-            As Minhas Tarefas
+            {t('tasks.title')}
           </h1>
           <p className="text-sm text-slate-500 dark:text-slate-400">
-            {tasks.filter((t) => t.status === 'completed').length} de {tasks.length} concluídas
+            {tasks.filter((t) => t.status === 'completed').length} / {tasks.length} {t('common.completed')}
           </p>
         </div>
 
@@ -118,7 +120,7 @@ export const TasksPage: React.FC = () => {
             size="md"
             leftIcon={<ArrowLeft size={18} />}
           >
-            Voltar
+            {t('common.back')}
           </Button>
 
           <Button
@@ -130,7 +132,7 @@ export const TasksPage: React.FC = () => {
             size="md"
             leftIcon={<Plus size={20} />}
           >
-            Nova Tarefa
+            {t('tasks.addTask')}
           </Button>
         </div>
       </div>
@@ -138,11 +140,11 @@ export const TasksPage: React.FC = () => {
       {/* Tabs de Filtro */}
       <Tabs
         tabs={[
-          { id: 'all', label: 'Todas', badge: tasks.length },
-          { id: 'today', label: 'Hoje' },
-          { id: 'upcoming', label: 'Próximas' },
-          { id: 'overdue', label: 'Atrasadas' },
-          { id: 'completed', label: 'Concluídas' },
+          { id: 'all', label: t('tasks.filterAll'), badge: tasks.length },
+          { id: 'today', label: t('tasks.filterToday') },
+          { id: 'upcoming', label: t('tasks.filterUpcoming') },
+          { id: 'overdue', label: t('tasks.filterOverdue') },
+          { id: 'completed', label: t('tasks.completedTasks') },
         ]}
         activeTab={activeFilter}
         onChange={(id) => setActiveFilter(id as TaskFilter)}
@@ -151,15 +153,15 @@ export const TasksPage: React.FC = () => {
       {/* Selector de Ordenação */}
       <div className="flex items-center justify-end gap-2 text-xs font-semibold text-slate-600 dark:text-slate-400">
         <ArrowUpDown size={14} />
-        <span>Ordenar por:</span>
+        <span>{t('common.filter')}:</span>
         <select
           value={sortBy}
           onChange={(e) => setSortBy(e.target.value as TaskSort)}
           className="bg-transparent border-none font-bold text-indigo-600 dark:text-indigo-400 focus:outline-none cursor-pointer"
         >
-          <option value="dueDate">Data Limite</option>
-          <option value="priority">Prioridade</option>
-          <option value="status">Estado</option>
+          <option value="dueDate">{t('tasks.dueDate')}</option>
+          <option value="priority">{t('common.priority')}</option>
+          <option value="status">{t('common.status')}</option>
         </select>
       </div>
 

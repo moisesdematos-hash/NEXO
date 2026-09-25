@@ -2,11 +2,13 @@ import React, { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { Mail, Lock, LogIn, Phone, AlertCircle, ArrowLeft } from 'lucide-react';
 import { useAuth } from '../../context/AuthContext';
+import { useTranslation } from '../../i18n';
 import { HeaderNav } from '../../components/layout/HeaderNav';
 import { PhoneOTPModal } from './PhoneOTPModal';
 
 export const LoginPage: React.FC = () => {
   const { signInWithEmail, signInWithGoogle } = useAuth();
+  const { t } = useTranslation();
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [loading, setLoading] = useState(false);
@@ -18,7 +20,7 @@ export const LoginPage: React.FC = () => {
   const handleEmailLogin = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!email || !password) {
-      setErrorMsg('Por favor preencha o email e a password.');
+      setErrorMsg(t('auth.invalidCredentials'));
       return;
     }
     setLoading(true);
@@ -28,7 +30,7 @@ export const LoginPage: React.FC = () => {
     setLoading(false);
 
     if (error) {
-      setErrorMsg('Credenciais inválidas. Verifique o seu email e a password.');
+      setErrorMsg(t('auth.invalidCredentials'));
     } else {
       navigate('/app');
     }
@@ -40,7 +42,7 @@ export const LoginPage: React.FC = () => {
     const { error } = await signInWithGoogle();
     if (error) {
       setGoogleLoading(false);
-      setErrorMsg(`Erro ao iniciar sessão com Google: ${error.message}`);
+      setErrorMsg(`${t('common.error')}: ${error.message}`);
     }
   };
 
@@ -58,13 +60,13 @@ export const LoginPage: React.FC = () => {
               className="inline-flex items-center gap-1 text-xs font-semibold text-blue-600 dark:text-blue-400 hover:underline mb-2"
             >
               <ArrowLeft size={14} />
-              <span>Voltar à Página Inicial</span>
+              <span>{t('auth.backToLogin')}</span>
             </Link>
             <h1 className="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white">
-              Entrar no NEXO
+              {t('auth.loginTitle')}
             </h1>
             <p className="text-sm text-slate-500 dark:text-slate-400">
-              Aceda ao seu hub digital pessoal e familiar.
+              {t('auth.loginSubtitle')}
             </p>
           </div>
 
@@ -80,14 +82,14 @@ export const LoginPage: React.FC = () => {
           <form onSubmit={handleEmailLogin} className="space-y-4">
             <div>
               <label htmlFor="login-email" className="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-1">
-                Email
+                {t('auth.emailLabel')}
               </label>
               <div className="relative">
                 <Mail size={18} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400" />
                 <input
                   id="login-email"
                   type="email"
-                  placeholder="o.teu.email@exemplo.pt"
+                  placeholder={t('auth.emailPlaceholder')}
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   className="w-full pl-10 pr-4 py-3 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-900 dark:text-white focus:ring-2 focus:ring-blue-500 focus:outline-none transition-all"
@@ -99,13 +101,13 @@ export const LoginPage: React.FC = () => {
             <div>
               <div className="flex items-center justify-between mb-1">
                 <label htmlFor="login-password" className="block text-sm font-semibold text-slate-700 dark:text-slate-300">
-                  Password
+                  {t('auth.passwordLabel')}
                 </label>
                 <Link
                   to="/reset-password"
                   className="text-xs text-blue-600 dark:text-blue-400 hover:underline font-medium"
                 >
-                  Esqueceu-se da password?
+                  {t('auth.forgotPassword')}
                 </Link>
               </div>
               <div className="relative">
@@ -125,10 +127,10 @@ export const LoginPage: React.FC = () => {
             <button
               type="submit"
               disabled={loading}
-              className="w-full py-3.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-base shadow-md transition-all flex items-center justify-center gap-2"
+              className="w-full py-3.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-base shadow-md transition-all flex items-center justify-center gap-2 cursor-pointer"
             >
               <LogIn size={18} />
-              <span>{loading ? 'A autenticar...' : 'Entrar'}</span>
+              <span>{loading ? t('common.loading') : t('auth.loginButton')}</span>
             </button>
           </form>
 
@@ -166,7 +168,7 @@ export const LoginPage: React.FC = () => {
                   d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.58l3.99 3.15c.95-2.83 3.6-4.98 6.72-4.98z"
                 />
               </svg>
-              <span>{googleLoading ? 'A redirecionar para o Google...' : 'Continuar com Google'}</span>
+              <span>{googleLoading ? t('common.loading') : 'Google'}</span>
             </button>
 
             <button
@@ -178,32 +180,30 @@ export const LoginPage: React.FC = () => {
             >
               <div className="flex items-center gap-3">
                 <Phone size={18} className="text-blue-600 dark:text-blue-400" />
-                <span>Entrar com Telemóvel (SMS)</span>
+                <span>{t('auth.phoneLoginTab')}</span>
               </div>
               <span className="text-[10px] uppercase font-extrabold tracking-wider px-2 py-0.5 rounded-full bg-amber-500/15 text-amber-600 dark:text-amber-400 border border-amber-500/30">
-                Brevemente
+                {t('common.comingSoon')}
               </span>
             </button>
           </div>
 
           {/* Footer de Registo */}
           <p className="text-center text-sm text-slate-600 dark:text-slate-400 pt-2">
-            Ainda não tem conta?{' '}
+            {t('auth.dontHaveAccount')}{' '}
             <Link to="/register" className="font-bold text-blue-600 dark:text-blue-400 hover:underline">
-              Criar conta gratuitamente
+              {t('auth.registerButton')}
             </Link>
           </p>
 
           <p className="text-center text-[11px] text-slate-500 dark:text-slate-400 border-t border-slate-100 dark:border-slate-700/60 pt-4">
-            Protegido por reCAPTCHA e sujeito à{' '}
             <Link to="/privacy" className="text-indigo-600 dark:text-indigo-400 hover:underline font-semibold">
-              Política de Privacidade
+              {t('legal.privacyTitle')}
             </Link>{' '}
-            e{' '}
+            •{' '}
             <Link to="/terms" className="text-indigo-600 dark:text-indigo-400 hover:underline font-semibold">
-              Termos de Serviço
-            </Link>{' '}
-            do NEXO.
+              {t('legal.termsTitle')}
+            </Link>
           </p>
 
         </div>
@@ -222,3 +222,4 @@ export const LoginPage: React.FC = () => {
 };
 
 export default LoginPage;
+
