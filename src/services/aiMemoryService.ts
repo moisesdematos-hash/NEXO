@@ -59,7 +59,9 @@ export const aiMemoryService = {
 
     try {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(updatedList));
-    } catch (e) {}
+    } catch (e) {
+      console.warn('[AIMemoryService] Falha ao guardar memória no localStorage:', e);
+    }
 
     return newItem;
   },
@@ -69,13 +71,17 @@ export const aiMemoryService = {
     const filtered = memories.filter(m => m.id !== id);
     try {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(filtered));
-    } catch (e) {}
+    } catch (e) {
+      console.warn('[AIMemoryService] Falha ao remover memória do localStorage:', e);
+    }
   },
 
   clearAllMemories(): void {
     try {
       localStorage.removeItem(STORAGE_KEY);
-    } catch (e) {}
+    } catch (e) {
+      console.warn('[AIMemoryService] Falha ao limpar memórias do localStorage:', e);
+    }
   },
 
   buildMemoryPromptContext(): string {

@@ -32,9 +32,23 @@ self.addEventListener('activate', (event) => {
   self.clients.claim();
 });
 
-// Fetch Event - Network First with Cache Fallback
+// Fetch Event - Network First with Cache Fallback for Static Assets Only
 self.addEventListener('fetch', (event) => {
   if (event.request.method !== 'GET') return;
+
+  const url = event.request.url;
+
+  // Bypass API calls, Auth endpoints and AI Gateways from cache
+  if (
+    url.includes('supabase.co') ||
+    url.includes('/rest/') ||
+    url.includes('/auth/') ||
+    url.includes('/functions/') ||
+    url.includes('/api/groq') ||
+    url.includes('api.groq.com')
+  ) {
+    return;
+  }
 
   event.respondWith(
     fetch(event.request)

@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { Sparkles, CheckCircle2, XCircle, RotateCcw, FileText, Zap, BookOpen } from 'lucide-react';
 import { useToast } from '../../../components/ui/Toast';
 import { knowledgeReuseService, VERIFIED_EXAM_TEMPLATES, ExamTemplate } from '../../../services/knowledgeReuseService';
+import { getEffectiveApiKey } from '../../../services/aiConfigService';
 
 interface Question {
   id: number;
@@ -30,7 +31,7 @@ export const ExamSimulator: React.FC = () => {
     showToast(`⚡ Exame "${template.title}" carregado instantaneamente (0 Tokens gastos)!`, 'success');
   };
 
-  const handleGenerateExam = () => {
+  const handleGenerateExam = async () => {
     if (!inputText.trim()) {
       showToast('Por favor insira ou cole os seus apontamentos de estudo.', 'error');
       return;
@@ -43,14 +44,97 @@ export const ExamSimulator: React.FC = () => {
     }
 
     setIsGenerating(true);
-    setTimeout(() => {
-      setIsGenerating(false);
-      setQuestions(sampleQuestions);
-      setSelectedAnswers({});
-      setIsSubmitted(false);
-      knowledgeReuseService.recordTokenSavings(1200);
-      showToast('🎉 Exame Simulado gerado com sucesso!', 'success');
-    }, 1200);
+
+    try {
+      const groqKey = getEffectiveApiKey('groq');
+      if (groqKey && (typeof navigator === 'undefined' || navigator.onLine)) {
+        const endpoints = ['/api/groq/openai/v1/chat/completions', 'https://api.groq.com/openai/v1/chat/completions'];
+        const candidateModels = ['qwen/qwen3.8-27b', 'openai/gpt-oss-120b', 'llama-3.3-70b-versatile'];
+        let generatedQuestions: Question[] | null = null;
+
+        for (const endpoint of endpoints) {
+          if (generatedQuestions) break;
+          for (const model of candidateModels) {
+            try {
+              const res = await fetch(endpoint, {
+                method: 'POST',
+                headers: {
+                  'Content-Type': 'application/json',
+                  Authorization: `Bearer ${groqKey}`,
+                },
+                body: JSON.stringify({
+                  model,
+                  messages: [
+                    {
+                      role: 'system',
+                      content: `És o Professor Examinador do NEXO. Com base no texto e apontamentos fornecidos pelo aluno, gera exatamente 5 questões desafiantes de exame de escolha múltipla em Português de Portugal.
+Cada questão deve ter exatamente 4 opções de resposta (índices 0, 1, 2, 3), o índice da resposta correta (correctAnswer de 0 a 3) e uma explicação didática fundamentada da resolução.
+Responde OBRIGATORIAMENTE em JSON puro no formato:
+{
+  "questions": [
+    {
+      "id": 1,
+      "question": "Texto da questão 1?",
+      "options": ["Opção A", "Opção B", "Opção C", "Opção D"],
+      "correctAnswer": 0,
+      "explanation": "Explicação detalhada..."
+    }
+  ]
+}`
+                    },
+                    {
+                      role: 'user',
+                      content: `Apontamentos do aluno para gerar o exame:\n\n${inputText.slice(0, 3000)}`
+                    }
+                  ],
+                  temperature: 0.35,
+                  max_tokens: 2048,
+                  response_format: { type: 'json_object' }
+                })
+              });
+
+              if (res.ok) {
+                const data = await res.json();
+                const content = data.choices?.[0]?.message?.content?.trim();
+                if (content) {
+                  const parsed = JSON.parse(content);
+                  if (Array.isArray(parsed.questions) && parsed.questions.length > 0) {
+                    generatedQuestions = parsed.questions.map((q: any, idx: number) => ({
+                      id: idx + 1,
+                      question: q.question || `Questão ${idx + 1}`,
+                      options: Array.isArray(q.options) && q.options.length === 4 ? q.options : ['Opção A', 'Opção B', 'Opção C', 'Opção D'],
+                      correctAnswer: typeof q.correctAnswer === 'number' && q.correctAnswer >= 0 && q.correctAnswer <= 3 ? q.correctAnswer : 0,
+                      explanation: q.explanation || 'Conceito avaliado na matéria.',
+                    }));
+                    break;
+                  }
+                }
+              }
+            } catch (err) {
+              console.warn(`[ExamSimulator AI ${model} Warning]`, err);
+            }
+          }
+        }
+
+        if (generatedQuestions && generatedQuestions.length > 0) {
+          setQuestions(generatedQuestions);
+          setSelectedAnswers({});
+          setIsSubmitted(false);
+          showToast('🎉 Exame Simulado personalizado gerado por IA com sucesso!', 'success');
+          setIsGenerating(false);
+          return;
+        }
+      }
+    } catch (err) {
+      console.warn('[ExamSimulator Generation Error]', err);
+    }
+
+    // Fallback gracioso em caso de offline ou falha de rede
+    setQuestions(sampleQuestions);
+    setSelectedAnswers({});
+    setIsSubmitted(false);
+    showToast('Exame carregado com base no banco de questões essenciais.', 'info');
+    setIsGenerating(false);
   };
 
   const handleSelectOption = (questionId: number, optionIdx: number) => {
