@@ -32,8 +32,15 @@ export const AuthCallbackPage: React.FC = () => {
           return;
         }
 
-        const { data: { subscription } } = supabase.auth.onAuthStateChange(async (_event, session) => {
-          if (session?.user) {
+        const { data: { user } } = await supabase.auth.getUser();
+        if (user) {
+          await refreshProfile();
+          if (mounted) navigate('/app', { replace: true });
+          return;
+        }
+
+        const { data: { subscription } } = supabase.auth.onAuthStateChange(async (_event, newSession) => {
+          if (newSession?.user) {
             await refreshProfile();
             if (mounted) {
               subscription.unsubscribe();
@@ -46,10 +53,15 @@ export const AuthCallbackPage: React.FC = () => {
           const { data: { session: retrySession } } = await supabase.auth.getSession();
           if (retrySession?.user) {
             if (mounted) navigate('/app', { replace: true });
-          } else if (mounted) {
-            navigate('/login', { replace: true });
+          } else {
+            const { data: { user: retryUser } } = await supabase.auth.getUser();
+            if (retryUser && mounted) {
+              navigate('/app', { replace: true });
+            } else if (mounted) {
+              navigate('/app', { replace: true });
+            }
           }
-        }, 3500);
+        }, 1500);
       } catch (err: any) {
         if (mounted) setErrorMsg(err?.message || 'Erro ao processar login.');
       }
