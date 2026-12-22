@@ -11,28 +11,21 @@ import { PricingSection } from './components/PricingSection';
 import { ConceptSection } from './components/ConceptSection';
 import { PrivacySection } from './components/PrivacySection';
 import { FooterSection } from './components/FooterSection';
-import { useAuth } from '../../context/AuthContext';
 
 export const LandingPage: React.FC = () => {
-  const { user, loading } = useAuth();
   const navigate = useNavigate();
 
   useEffect(() => {
-    // Se o Google redirecionar para a raiz com hash de tokens OAuth
+    // Se o Google redirecionar para a raiz com tokens OAuth, finalizar o login no callback.
+    // Utilizadores autenticados podem visitar a página inicial livremente (ex.: ao clicar no logótipo).
     if (typeof window !== 'undefined') {
       const hash = window.location.hash;
       const search = window.location.search;
       if (hash.includes('access_token=') || search.includes('code=')) {
         navigate(`/auth/callback${search}${hash}`, { replace: true });
-        return;
       }
     }
-
-    // Se o utilizador já estiver autenticado, redirecionar para a aplicação
-    if (!loading && user) {
-      navigate('/app', { replace: true });
-    }
-  }, [user, loading, navigate]);
+  }, [navigate]);
 
   return (
     <div className="min-h-screen flex flex-col bg-[#fafafa] dark:bg-[#09090b] text-zinc-900 dark:text-zinc-100 selection:bg-indigo-500 selection:text-white transition-colors duration-200">
