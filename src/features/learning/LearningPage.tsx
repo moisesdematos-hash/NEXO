@@ -21,7 +21,6 @@ import {
   Layers,
   ArrowLeft,
   ChevronDown,
-  ChevronRight,
   BookOpen,
   Star,
   CheckCircle2,
@@ -44,6 +43,8 @@ import { LessonModal } from './components/LessonModal';
 import { learningService, LearningObjectiveRow, LearningPlanRow } from '../../services/learningService';
 import { knowledgeReuseService, VERIFIED_COURSE_TEMPLATES } from '../../services/knowledgeReuseService';
 import { useTranslation } from '../../i18n';
+import { motion } from 'motion/react';
+import { SpotlightCard, SmoothAccordion, SPRING_TAB } from '../../components/motion';
 
 interface LearningPreferences {
   showTutorBriefing: boolean;
@@ -136,7 +137,11 @@ const PlanSection: React.FC<{
             type="button"
             className="text-slate-400 hover:text-indigo-600 transition-colors p-0.5"
           >
-            {isExpanded ? <ChevronDown size={14} /> : <ChevronRight size={14} />}
+            <ChevronDown
+              size={14}
+              className={`transition-transform duration-200 ${isExpanded ? 'rotate-0' : '-rotate-90'}`}
+              style={{ transitionTimingFunction: 'var(--ease-out-quint)' }}
+            />
           </button>
           <span className="font-bold text-xs sm:text-sm text-slate-800 dark:text-slate-200 truncate">
             {plan.title}
@@ -166,8 +171,8 @@ const PlanSection: React.FC<{
         </div>
       </div>
 
-      {/* Conteúdo Expandido */}
-      {isExpanded && (
+      {/* Conteúdo Expandido com SmoothAccordion */}
+      <SmoothAccordion isOpen={isExpanded}>
         <div className="p-2.5 space-y-2 border-t border-slate-100 dark:border-slate-800/80">
           {showAddForm && (
             <form onSubmit={handleAddItem} className="flex gap-1.5 pb-1">
@@ -273,7 +278,7 @@ const PlanSection: React.FC<{
             </div>
           )}
         </div>
-      )}
+      </SmoothAccordion>
     </div>
   );
 };
@@ -928,26 +933,33 @@ export const LearningPage: React.FC = () => {
                   key={cat}
                   type="button"
                   onClick={() => setCatalogCategory(cat)}
-                  className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-all cursor-pointer border ${
+                  className={`relative px-3 py-1.5 rounded-xl text-xs font-semibold transition-colors duration-150 cursor-pointer border ${
                     isActive
-                      ? 'bg-indigo-600 text-white border-indigo-600 shadow-xs'
-                      : 'bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-800 hover:border-indigo-300 dark:hover:border-indigo-700'
+                      ? 'text-white border-transparent'
+                      : 'bg-white dark:bg-zinc-900/80 text-zinc-600 dark:text-zinc-300 border-zinc-200/80 dark:border-white/[0.08] hover:border-indigo-300 dark:hover:border-indigo-500/40'
                   }`}
                 >
-                  {cat} ({count})
+                  {isActive && (
+                    <motion.div
+                      layoutId="learning-catalog-cat"
+                      transition={SPRING_TAB}
+                      className="absolute inset-0 rounded-xl bg-indigo-600 shadow-xs"
+                    />
+                  )}
+                  <span className="relative z-10 tabular-nums">{cat} ({count})</span>
                 </button>
               );
             })}
           </div>
 
           <div className="relative w-full md:w-64 shrink-0">
-            <Search size={14} className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
+            <Search size={14} className="absolute left-3 top-1/2 -translate-y-1/2 text-zinc-400" />
             <input
               type="text"
               value={catalogSearch}
               onChange={(e) => setCatalogSearch(e.target.value)}
               placeholder={`Pesquisar nos ${VERIFIED_COURSE_TEMPLATES.length} cursos...`}
-              className="w-full pl-8 pr-3 py-1.5 rounded-xl text-xs bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-indigo-500"
+              className="w-full pl-8 pr-3 py-2 rounded-xl text-xs bg-white dark:bg-zinc-900/90 border border-zinc-200/80 dark:border-white/[0.08] text-zinc-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-indigo-500"
             />
           </div>
         </div>
@@ -967,57 +979,59 @@ export const LearningPage: React.FC = () => {
             );
 
             return (
-              <div
+              <SpotlightCard
                 key={tmpl.id}
-                className="p-5 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-indigo-400 dark:hover:border-indigo-600/80 transition-all shadow-sm hover:shadow-md flex flex-col justify-between space-y-4 group"
+                className="p-5 hover:border-indigo-400/60 dark:hover:border-indigo-500/40 group"
               >
-                <div className="space-y-3">
-                  <div className="flex items-center justify-between gap-2">
-                    <span className="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold uppercase tracking-wider bg-indigo-50 dark:bg-indigo-950/60 text-indigo-600 dark:text-indigo-400 border border-indigo-200 dark:border-indigo-800">
-                      {tmpl.category}
-                    </span>
-                    <div className="flex items-center gap-1 text-xs text-amber-500 font-bold">
-                      <Star size={13} className="fill-amber-400 text-amber-400" />
-                      <span>{tmpl.rating}</span>
-                      <span className="text-[10px] text-slate-400 font-normal">({tmpl.studentsCount})</span>
+                <div className="h-full flex flex-col justify-between space-y-4">
+                  <div className="space-y-3">
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 border border-indigo-500/20">
+                        {tmpl.category}
+                      </span>
+                      <div className="flex items-center gap-1 text-xs text-amber-500 font-bold tabular-nums">
+                        <Star size={13} className="fill-amber-400 text-amber-400" />
+                        <span>{tmpl.rating}</span>
+                        <span className="text-[10px] text-zinc-400 font-normal">({tmpl.studentsCount})</span>
+                      </div>
+                    </div>
+
+                    <h3 className="font-display font-bold text-base text-zinc-950 dark:text-white group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors">
+                      {tmpl.title}
+                    </h3>
+
+                    <p className="text-xs text-zinc-600 dark:text-zinc-400 leading-relaxed line-clamp-2">
+                      {tmpl.description}
+                    </p>
+
+                    <div className="flex items-center gap-2.5 text-[11px] text-zinc-500 dark:text-zinc-400 font-medium pt-1 tabular-nums">
+                      <span>{tmpl.estimatedHours}h de estudo</span>
+                      <span>·</span>
+                      <span>{tmpl.stages.length} módulos ({tmpl.stages.reduce((a, s) => a + s.topics.length, 0)} aulas)</span>
                     </div>
                   </div>
 
-                  <h3 className="font-extrabold text-base text-slate-900 dark:text-white group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors">
-                    {tmpl.title}
-                  </h3>
-
-                  <p className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed line-clamp-2">
-                    {tmpl.description}
-                  </p>
-
-                  <div className="flex items-center gap-3 text-[11px] text-slate-500 dark:text-slate-400 font-medium pt-1">
-                    <span>⏱️ {tmpl.estimatedHours}h de estudo</span>
-                    <span>•</span>
-                    <span>📑 {tmpl.stages.length} etapas ({tmpl.stages.reduce((a, s) => a + s.topics.length, 0)} aulas)</span>
-                  </div>
+                  <Button
+                    onClick={() => handleQuickCreateTheme(undefined, true, tmpl.title)}
+                    disabled={quickCreating || isAlreadyAdded}
+                    variant={isAlreadyAdded ? 'outline' : 'primary'}
+                    size="sm"
+                    className="w-full text-xs font-semibold justify-center"
+                  >
+                    {isAlreadyAdded ? (
+                      <span className="flex items-center gap-1 text-emerald-600 dark:text-emerald-400">
+                        <CheckCircle2 size={14} />
+                        <span>Já Inscrito</span>
+                      </span>
+                    ) : (
+                      <span className="flex items-center gap-1.5">
+                        <Zap size={14} className="text-amber-300" />
+                        <span>Começar Curso (Instantâneo)</span>
+                      </span>
+                    )}
+                  </Button>
                 </div>
-
-                <Button
-                  onClick={() => handleQuickCreateTheme(undefined, true, tmpl.title)}
-                  disabled={quickCreating || isAlreadyAdded}
-                  variant={isAlreadyAdded ? 'outline' : 'primary'}
-                  size="sm"
-                  className="w-full text-xs font-extrabold justify-center"
-                >
-                  {isAlreadyAdded ? (
-                    <span className="flex items-center gap-1 text-emerald-600 dark:text-emerald-400">
-                      <CheckCircle2 size={14} />
-                      <span>Já Inscrito</span>
-                    </span>
-                  ) : (
-                    <span className="flex items-center gap-1.5">
-                      <Zap size={14} className="text-amber-300" />
-                      <span>Começar Curso (Instantâneo)</span>
-                    </span>
-                  )}
-                </Button>
-              </div>
+              </SpotlightCard>
             );
           })}
         </div>

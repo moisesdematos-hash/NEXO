@@ -1,213 +1,189 @@
 import React from 'react';
-import { Check, Sparkles, ShieldCheck, Zap, Users, ArrowRight, Star } from 'lucide-react';
+import { Check, Sparkles, Zap, Users, ArrowRight, Star, Building2 } from 'lucide-react';
 import { Link } from 'react-router-dom';
+import { MotionReveal, SpotlightCard } from '../../../components/motion';
 
 export const PricingSection: React.FC = () => {
-
   return (
-    <section id="precos" className="py-24 bg-slate-50 dark:bg-slate-900/60 relative overflow-hidden">
-      {/* Decorative ambient blur */}
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-blue-500/10 rounded-full blur-3xl pointer-events-none" />
-
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        
+    <section
+      id="precos"
+      className="py-20 md:py-28 bg-[#fafafa] dark:bg-[#09090b] text-zinc-900 dark:text-zinc-100 border-t border-zinc-200/80 dark:border-white/[0.07]"
+    >
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
-        <div className="text-center max-w-3xl mx-auto mb-16">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-600 dark:text-emerald-400 text-xs font-bold uppercase tracking-wider mb-4">
-            <Sparkles size={14} />
+        <MotionReveal className="text-center max-w-2xl mx-auto mb-14 space-y-3">
+          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-700 dark:text-emerald-400 text-xs font-semibold">
+            <Sparkles size={13} />
             <span>Preço Transparente &amp; Acesso Aberto</span>
           </div>
-          <h2 className="text-3xl sm:text-4xl md:text-5xl font-black text-slate-900 dark:text-white tracking-tight">
-            Comece grátis hoje. <br className="hidden sm:inline" />
-            <span className="bg-clip-text text-transparent bg-gradient-to-r from-blue-600 via-indigo-600 to-purple-600">
-              Sem cartões de crédito nem surpresas.
+          <h2 className="font-display text-3xl sm:text-5xl font-extrabold tracking-[-0.03em] text-zinc-950 dark:text-white">
+            Comece grátis hoje.{' '}
+            <span className="font-editorial italic font-normal text-indigo-600 dark:text-indigo-400">
+              Sem surpresas.
             </span>
           </h2>
-          <p className="mt-4 text-base sm:text-lg text-slate-600 dark:text-slate-300">
-            Acreditamos que a organização pessoal e familiar deve ser acessível a todos. O NEXO é 100% funcional sem subscrições obrigatórias.
+          <p className="text-sm sm:text-base text-zinc-600 dark:text-zinc-400">
+            Organização pessoal, estudo e gestão familiar acessíveis a todos, sem cartões de crédito nem anúncios.
           </p>
-
-          {/* Plan badge */}
-          <div className="mt-8 inline-flex items-center gap-2 px-4 py-2 rounded-2xl bg-slate-200 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-xs sm:text-sm font-bold text-slate-800 dark:text-slate-200">
-            <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
-            <span>Acesso Total Gratuito com a sua Conta Google ou Email</span>
-          </div>
-        </div>
+        </MotionReveal>
 
         {/* Pricing Cards Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 items-stretch">
-          
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 items-stretch">
           {/* Plan 1: Individual */}
-          <div className="bg-white dark:bg-slate-800/80 rounded-3xl p-8 border border-slate-200 dark:border-slate-700/80 shadow-lg flex flex-col justify-between hover:border-slate-300 dark:hover:border-slate-600 transition-all">
-            <div>
-              <div className="flex justify-between items-center mb-4">
-                <span className="text-xs font-bold tracking-widest text-slate-500 dark:text-slate-400 uppercase">
-                  Pessoal &amp; Estudante
-                </span>
-                <span className="p-2 rounded-xl bg-slate-100 dark:bg-slate-700 text-slate-700 dark:text-slate-300">
-                  <Zap size={20} />
-                </span>
-              </div>
-              <h3 className="text-2xl font-bold text-slate-900 dark:text-white mb-2">Starter Individual</h3>
-              <p className="text-sm text-slate-600 dark:text-slate-400 mb-6">
-                Ideal para organizar o teu dia a dia com listas de tarefas, hábitos e assistente de voz.
-              </p>
+          <MotionReveal delay={0.04}>
+            <SpotlightCard className="p-7 sm:p-8 h-full hover:border-zinc-300 dark:hover:border-white/[0.15]">
+              <div className="h-full flex flex-col justify-between space-y-8">
+                <div>
+                  <div className="flex justify-between items-center mb-4">
+                    <span className="text-[11px] font-semibold uppercase tracking-wider text-zinc-500 dark:text-zinc-400">
+                      Pessoal &amp; Estudante
+                    </span>
+                    <span className="p-2 rounded-xl bg-zinc-100 dark:bg-white/[0.05] text-zinc-600 dark:text-zinc-300">
+                      <Zap size={17} />
+                    </span>
+                  </div>
+                  <h3 className="font-display text-xl font-bold text-zinc-950 dark:text-white mb-2">
+                    Starter Individual
+                  </h3>
+                  <p className="text-xs sm:text-sm text-zinc-600 dark:text-zinc-400 mb-6">
+                    Ideal para organizar o dia a dia com tarefas, 46 cursos e assistente de voz.
+                  </p>
 
-              <div className="flex items-baseline gap-1 mb-6">
-                <span className="text-4xl font-black text-slate-900 dark:text-white">0€</span>
-                <span className="text-sm font-medium text-slate-500">/ para sempre</span>
+                  <div className="flex items-baseline gap-1.5 mb-6">
+                    <span className="font-display text-4xl font-extrabold text-zinc-950 dark:text-white tabular-nums">0€</span>
+                    <span className="text-xs font-medium text-zinc-500">/ para sempre</span>
+                  </div>
+
+                  <ul className="space-y-3 text-xs sm:text-sm text-zinc-700 dark:text-zinc-300">
+                    {[
+                      'Tarefas, Agenda e Listas Ilimitadas',
+                      '46 Cursos de 10 Módulos & 26 Mentores IA',
+                      'Ditado por Voz & Leitor Falado (TTS)',
+                      'Modo PWA Offline com IndexedDB',
+                      'Partilha Rápida via WhatsApp',
+                    ].map((feat) => (
+                      <li key={feat} className="flex items-center gap-2.5">
+                        <Check size={15} className="text-emerald-500 shrink-0" />
+                        <span>{feat}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+
+                <Link
+                  to="/register"
+                  className="w-full py-3 px-4 rounded-xl bg-zinc-100 hover:bg-zinc-200/80 dark:bg-white/[0.07] dark:hover:bg-white/[0.12] text-zinc-900 dark:text-white font-semibold text-center text-sm press-tactile block"
+                >
+                  Criar Conta Grátis
+                </Link>
+              </div>
+            </SpotlightCard>
+          </MotionReveal>
+
+          {/* Plan 2: Family Pro (Featured) */}
+          <MotionReveal delay={0.1}>
+            <div className="relative h-full rounded-2xl p-7 sm:p-8 bg-zinc-950 dark:bg-[#14141a] text-white border border-indigo-500/40 shadow-[inset_0_1px_0_rgba(255,255,255,0.12),0_20px_50px_-14px_rgba(79,70,229,0.35)] flex flex-col justify-between space-y-8">
+              <div className="absolute -top-3 left-6 bg-indigo-600 text-white text-[10px] font-bold uppercase tracking-wider px-3 py-1 rounded-full shadow-sm flex items-center gap-1">
+                <Star size={11} className="fill-amber-300 text-amber-300" />
+                <span>Mais Popular · Grátis no Beta</span>
               </div>
 
-              <ul className="space-y-3.5 mb-8 text-sm text-slate-700 dark:text-slate-300">
-                <li className="flex items-center gap-2.5">
-                  <Check size={18} className="text-emerald-500 shrink-0" />
-                  <span>Listas de Tarefas e Checklists Ilimitadas</span>
-                </li>
-                <li className="flex items-center gap-2.5">
-                  <Check size={18} className="text-emerald-500 shrink-0" />
-                  <span>Gamificação XP e Níveis de Conquista</span>
-                </li>
-                <li className="flex items-center gap-2.5">
-                  <Check size={18} className="text-emerald-500 shrink-0" />
-                  <span>Ditado por Voz &amp; Leitor Falado (TTS)</span>
-                </li>
-                <li className="flex items-center gap-2.5">
-                  <Check size={18} className="text-emerald-500 shrink-0" />
-                  <span>Modo PWA Offline e 100% Dados Locais</span>
-                </li>
-                <li className="flex items-center gap-2.5">
-                  <Check size={18} className="text-emerald-500 shrink-0" />
-                  <span>Partilha Rápida de Listas via WhatsApp</span>
-                </li>
-              </ul>
+              <div>
+                <div className="flex justify-between items-center mb-4 mt-1">
+                  <span className="text-[11px] font-semibold uppercase tracking-wider text-indigo-300">
+                    Família &amp; Casal
+                  </span>
+                  <span className="p-2 rounded-xl bg-indigo-500/15 text-indigo-300 border border-indigo-400/25">
+                    <Users size={17} />
+                  </span>
+                </div>
+                <h3 className="font-display text-xl font-bold text-white mb-2">NEXO Família Pro</h3>
+                <p className="text-xs sm:text-sm text-zinc-400 mb-6">
+                  Orçamento familiar unificado, chat da casa em tempo real e sincronização total de agenda.
+                </p>
+
+                <div className="flex items-baseline gap-2 mb-6">
+                  <span className="font-display text-4xl font-extrabold text-white tabular-nums">0€</span>
+                  <span className="text-xs text-zinc-500 line-through tabular-nums">14.99€/mês</span>
+                  <span className="text-[10px] bg-emerald-500/15 text-emerald-400 font-semibold px-2 py-0.5 rounded-full border border-emerald-500/25">
+                    Passe Grátis
+                  </span>
+                </div>
+
+                <ul className="space-y-3 text-xs sm:text-sm text-zinc-300">
+                  {[
+                    'Tudo do Plano Individual incluído',
+                    'Grupos Familiares com Permissões RLS',
+                    'Orçamento Mensal & Divisão de Despesas',
+                    'Chat Familiar Realtime & Planeamento Semanal',
+                    'Listas de Compras Partilhadas ao Vivo',
+                  ].map((feat) => (
+                    <li key={feat} className="flex items-center gap-2.5">
+                      <Check size={15} className="text-indigo-400 shrink-0" />
+                      <span>{feat}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+
+              <Link
+                to="/register"
+                className="w-full py-3 px-4 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-semibold text-center text-sm shadow-[inset_0_1px_0_rgba(255,255,255,0.22)] press-tactile flex items-center justify-center gap-2 group"
+              >
+                <span>Começar com a Família</span>
+                <ArrowRight size={15} className="group-hover:translate-x-0.5 transition-transform duration-150" />
+              </Link>
             </div>
+          </MotionReveal>
 
-            <Link
-              to="/register"
-              className="w-full py-3.5 px-4 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-700 dark:hover:bg-slate-600 text-slate-900 dark:text-white font-bold text-center text-sm transition-colors block"
-            >
-              Criar Conta Grátis
-            </Link>
-          </div>
+          {/* Plan 3: Teams */}
+          <MotionReveal delay={0.16}>
+            <SpotlightCard className="p-7 sm:p-8 h-full opacity-90">
+              <div className="h-full flex flex-col justify-between space-y-8">
+                <div>
+                  <div className="flex justify-between items-center mb-4">
+                    <span className="text-[11px] font-semibold uppercase tracking-wider text-zinc-500 dark:text-zinc-400">
+                      Organizações
+                    </span>
+                    <span className="p-2 rounded-xl bg-zinc-100 dark:bg-white/[0.05] text-zinc-500">
+                      <Building2 size={17} />
+                    </span>
+                  </div>
+                  <h3 className="font-display text-xl font-bold text-zinc-950 dark:text-white mb-2">
+                    Equipas &amp; Projetos
+                  </h3>
+                  <p className="text-xs sm:text-sm text-zinc-600 dark:text-zinc-400 mb-6">
+                    Workspaces dedicados para escolas, pequenos escritórios e equipas remotas.
+                  </p>
 
-          {/* Plan 2: Family Pro (FEATURED) */}
-          <div className="bg-gradient-to-b from-slate-900 via-indigo-950 to-slate-900 text-white rounded-3xl p-8 border-2 border-indigo-500 shadow-2xl relative flex flex-col justify-between transform md:-translate-y-3">
-            <div className="absolute -top-4 left-1/2 -translate-x-1/2 bg-gradient-to-r from-blue-500 to-purple-500 text-white text-xs font-extrabold uppercase px-4 py-1.5 rounded-full shadow-md flex items-center gap-1.5">
-              <Star size={14} className="fill-amber-300 text-amber-300" />
-              <span>Mais Popular • 100% Grátis no Beta</span>
-            </div>
+                  <div className="mb-6">
+                    <span className="font-display text-2xl font-bold text-zinc-400 dark:text-zinc-500">
+                      Em Breve
+                    </span>
+                  </div>
 
-            <div>
-              <div className="flex justify-between items-center mb-4 mt-2">
-                <span className="text-xs font-bold tracking-widest text-indigo-300 uppercase">
-                  Família &amp; Casal
-                </span>
-                <span className="p-2 rounded-xl bg-indigo-500/20 text-indigo-300 border border-indigo-500/30">
-                  <Users size={20} />
-                </span>
+                  <ul className="space-y-3 text-xs sm:text-sm text-zinc-500 dark:text-zinc-400">
+                    {[
+                      'Gestão de Múltiplos Workspaces',
+                      'Permissões Granulares & Auditoria',
+                      'Integrações API & Webhooks Dedicados',
+                      'Suporte Prioritário',
+                    ].map((feat) => (
+                      <li key={feat} className="flex items-center gap-2.5">
+                        <Check size={15} className="text-zinc-400 shrink-0" />
+                        <span>{feat}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+
+                <div className="w-full py-3 px-4 rounded-xl border border-zinc-200 dark:border-white/[0.08] text-zinc-400 font-semibold text-center text-sm select-none">
+                  Disponível em Breve
+                </div>
               </div>
-              <h3 className="text-2xl font-bold text-white mb-2">NEXO Família Pro</h3>
-              <p className="text-sm text-indigo-200 mb-6">
-                Orçamento familiar unificado, leitor de recibos com alertas e sincronização total de agenda.
-              </p>
-
-              <div className="flex items-baseline gap-2 mb-6">
-                <span className="text-4xl font-black text-white">0€</span>
-                <span className="text-sm text-indigo-300 line-through">14.99€/mês</span>
-                <span className="text-xs bg-emerald-500/20 text-emerald-400 font-bold px-2 py-0.5 rounded-md border border-emerald-500/30">
-                  Passe Grátis
-                </span>
-              </div>
-
-              <ul className="space-y-3.5 mb-8 text-sm text-indigo-100">
-                <li className="flex items-center gap-2.5">
-                  <Check size={18} className="text-emerald-400 shrink-0" />
-                  <span><strong>Tudo do plano Starter</strong> +</span>
-                </li>
-                <li className="flex items-center gap-2.5">
-                  <Check size={18} className="text-emerald-400 shrink-0" />
-                  <span>Gestão de Orçamento Familiar &amp; Limites de Gastos</span>
-                </li>
-                <li className="flex items-center gap-2.5">
-                  <Check size={18} className="text-emerald-400 shrink-0" />
-                  <span>Alerta de Scanner de Recibos &amp; Comprovativos</span>
-                </li>
-                <li className="flex items-center gap-2.5">
-                  <Check size={18} className="text-emerald-400 shrink-0" />
-                  <span>Exportação em 1-Clique para Google Cal e .ICS</span>
-                </li>
-                <li className="flex items-center gap-2.5">
-                  <Check size={18} className="text-emerald-400 shrink-0" />
-                  <span>Suporte Prioritário &amp; Backup Local Encriptado</span>
-                </li>
-              </ul>
-            </div>
-
-            <Link
-              to="/register"
-              className="w-full py-3.5 px-4 rounded-xl bg-gradient-to-r from-blue-500 via-indigo-500 to-purple-500 hover:from-blue-600 hover:to-purple-600 text-white font-bold text-center text-sm shadow-lg shadow-indigo-500/30 transition-all flex items-center justify-center gap-2 group"
-            >
-              <span>Aproveitar Acesso Beta Grátis</span>
-              <ArrowRight size={16} className="group-hover:translate-x-1 transition-transform" />
-            </Link>
-          </div>
-
-          {/* Plan 3: Business / Team */}
-          <div className="bg-white dark:bg-slate-800/80 rounded-3xl p-8 border border-slate-200 dark:border-slate-700/80 shadow-lg flex flex-col justify-between hover:border-slate-300 dark:hover:border-slate-600 transition-all">
-            <div>
-              <div className="flex justify-between items-center mb-4">
-                <span className="text-xs font-bold tracking-widest text-slate-500 dark:text-slate-400 uppercase">
-                  Equipas &amp; PMEs
-                </span>
-                <span className="p-2 rounded-xl bg-slate-100 dark:bg-slate-700 text-slate-700 dark:text-slate-300">
-                  <ShieldCheck size={20} />
-                </span>
-              </div>
-              <h3 className="text-2xl font-bold text-slate-900 dark:text-white mb-2">Equipas &amp; Projetos</h3>
-              <p className="text-sm text-slate-600 dark:text-slate-400 mb-6">
-                Para pequenos grupos de trabalho que procuram gestão descentralizada e máxima privacidade.
-              </p>
-
-              <div className="flex items-baseline gap-1 mb-6">
-                <span className="text-2xl font-bold text-slate-400">Em Breve</span>
-              </div>
-
-              <ul className="space-y-3.5 mb-8 text-sm text-slate-700 dark:text-slate-300 opacity-75">
-                <li className="flex items-center gap-2.5">
-                  <Check size={18} className="text-blue-500 shrink-0" />
-                  <span>Quadros Avançados Kanban &amp; Sprint</span>
-                </li>
-                <li className="flex items-center gap-2.5">
-                  <Check size={18} className="text-blue-500 shrink-0" />
-                  <span>Múltiplos Espaços de Trabalho</span>
-                </li>
-                <li className="flex items-center gap-2.5">
-                  <Check size={18} className="text-blue-500 shrink-0" />
-                  <span>Histórico de Atividades &amp; Auditoria</span>
-                </li>
-                <li className="flex items-center gap-2.5">
-                  <Check size={18} className="text-blue-500 shrink-0" />
-                  <span>Relatórios de Produtividade Exportáveis</span>
-                </li>
-              </ul>
-            </div>
-
-            <button
-              disabled
-              className="w-full py-3.5 px-4 rounded-xl bg-slate-200 dark:bg-slate-700 text-slate-500 dark:text-slate-400 font-bold text-center text-sm cursor-not-allowed"
-            >
-              Inscrever na Lista de Espera
-            </button>
-          </div>
-
+            </SpotlightCard>
+          </MotionReveal>
         </div>
-
-        {/* Security Trust Footnote */}
-        <div className="mt-12 text-center flex items-center justify-center gap-2 text-xs font-semibold text-slate-500 dark:text-slate-400">
-          <ShieldCheck size={16} className="text-emerald-500" />
-          <span>Garantia NEXO: Sem fidelização, sem dados vendidos a terceiros, sem publicidade.</span>
-        </div>
-
       </div>
     </section>
   );

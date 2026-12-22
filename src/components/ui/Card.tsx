@@ -7,17 +7,18 @@ export interface CardProps extends React.HTMLAttributes<HTMLDivElement> {
 
 export const Card = React.forwardRef<HTMLDivElement, CardProps>(
   ({ children, variant = 'default', padding = 'md', className = '', ...props }, ref) => {
-    const base = 'rounded-2xl transition-colors duration-150 overflow-hidden';
+    const base =
+      'rounded-2xl transition-[border-color,box-shadow,background-color,transform] duration-200 overflow-hidden';
 
     const variants = {
       default:
-        'bg-white dark:bg-slate-800/90 border border-slate-200/80 dark:border-slate-700/70 shadow-xs text-slate-900 dark:text-slate-100',
+        'surface-card text-zinc-900 dark:text-zinc-100',
       flat:
-        'bg-slate-100 dark:bg-slate-800/60 border border-transparent text-slate-900 dark:text-slate-100',
+        'bg-zinc-100/90 dark:bg-zinc-900/70 border border-transparent text-zinc-900 dark:text-zinc-100',
       outline:
-        'bg-transparent border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-slate-100',
+        'bg-transparent border border-zinc-200 dark:border-white/[0.1] text-zinc-900 dark:text-zinc-100',
       interactive:
-        'bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 hover:border-indigo-400 dark:hover:border-indigo-500 hover:shadow-md cursor-pointer text-slate-900 dark:text-slate-100 active:scale-[0.99]',
+        'surface-card hover:border-indigo-400/70 dark:hover:border-indigo-400/50 hover:shadow-[var(--specular-top),var(--shadow-elevated)] cursor-pointer text-zinc-900 dark:text-zinc-100 active:scale-[0.985]',
     };
 
     const paddings = {

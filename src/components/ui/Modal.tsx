@@ -1,5 +1,7 @@
 import React, { useEffect } from 'react';
 import { X } from 'lucide-react';
+import { motion, AnimatePresence } from 'motion/react';
+import { EASE_OUT_QUINT } from '../motion/motionTokens';
 
 export interface ModalProps {
   isOpen: boolean;
@@ -34,8 +36,6 @@ export const Modal: React.FC<ModalProps> = ({
     };
   }, [isOpen, onClose]);
 
-  if (!isOpen) return null;
-
   const sizes = {
     sm: 'max-w-sm',
     md: 'max-w-md',
@@ -44,40 +44,59 @@ export const Modal: React.FC<ModalProps> = ({
   };
 
   return (
-    <div
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/70 backdrop-blur-xs animate-fade-in"
-      onClick={onClose}
-      aria-modal="true"
-      role="dialog"
-    >
-      <div
-        className={`w-full ${sizes[size]} bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-6 shadow-2xl space-y-5 relative max-h-[90vh] flex flex-col`}
-        onClick={(e) => e.stopPropagation()}
-      >
-        {(title || description) && (
-          <div className="flex items-start justify-between border-b border-slate-100 dark:border-slate-800 pb-3">
-            <div>
-              {title && <h3 className="font-extrabold text-xl text-slate-900 dark:text-white">{title}</h3>}
-              {description && <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">{description}</p>}
-            </div>
-            <button
-              onClick={onClose}
-              className="p-2 rounded-xl text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
-              aria-label="Fechar Janela"
-            >
-              <X size={20} />
-            </button>
-          </div>
-        )}
+    <AnimatePresence>
+      {isOpen && (
+        <motion.div
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          exit={{ opacity: 0 }}
+          transition={{ duration: 0.18, ease: EASE_OUT_QUINT }}
+          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-zinc-950/60 backdrop-blur-sm"
+          onClick={onClose}
+          aria-modal="true"
+          role="dialog"
+        >
+          <motion.div
+            initial={{ opacity: 0, scale: 0.96, y: 8 }}
+            animate={{ opacity: 1, scale: 1, y: 0 }}
+            exit={{ opacity: 0, scale: 0.97, y: 4 }}
+            transition={{ duration: 0.22, ease: EASE_OUT_QUINT }}
+            className={`w-full ${sizes[size]} surface-elevated rounded-3xl p-6 space-y-5 relative max-h-[90vh] flex flex-col`}
+            onClick={(e) => e.stopPropagation()}
+          >
+            {(title || description) && (
+              <div className="flex items-start justify-between border-b border-zinc-200/70 dark:border-white/[0.08] pb-3.5">
+                <div>
+                  {title && (
+                    <h3 className="font-display font-bold text-lg sm:text-xl tracking-tight text-zinc-900 dark:text-white">
+                      {title}
+                    </h3>
+                  )}
+                  {description && (
+                    <p className="text-xs text-zinc-500 dark:text-zinc-400 mt-1">{description}</p>
+                  )}
+                </div>
+                <button
+                  type="button"
+                  onClick={onClose}
+                  className="p-1.5 rounded-xl text-zinc-400 hover:text-zinc-700 dark:hover:text-zinc-200 hover:bg-zinc-100 dark:hover:bg-white/[0.06] press-tactile cursor-pointer"
+                  aria-label="Fechar Janela"
+                >
+                  <X size={18} />
+                </button>
+              </div>
+            )}
 
-        <div className="flex-1 overflow-y-auto space-y-4 pr-1">{children}</div>
+            <div className="flex-1 overflow-y-auto space-y-4 pr-1 custom-scrollbar">{children}</div>
 
-        {footer && (
-          <div className="border-t border-slate-100 dark:border-slate-800 pt-4 flex items-center justify-end gap-3">
-            {footer}
-          </div>
-        )}
-      </div>
-    </div>
+            {footer && (
+              <div className="border-t border-zinc-200/70 dark:border-white/[0.08] pt-4 flex items-center justify-end gap-3">
+                {footer}
+              </div>
+            )}
+          </motion.div>
+        </motion.div>
+      )}
+    </AnimatePresence>
   );
 };

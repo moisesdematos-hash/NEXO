@@ -96,7 +96,7 @@ export const PomodoroTimer: React.FC = () => {
 
       {/* Timer Display */}
       <div className="space-y-4">
-        <div className="text-6xl sm:text-7xl font-black font-mono tracking-tight bg-clip-text text-transparent bg-gradient-to-r from-white via-indigo-100 to-indigo-300">
+        <div className="text-6xl sm:text-7xl font-black font-mono-tabular tracking-tight bg-clip-text text-transparent bg-gradient-to-r from-white via-indigo-100 to-indigo-300">
           {timeFormatted}
         </div>
 
@@ -115,10 +115,10 @@ export const PomodoroTimer: React.FC = () => {
       <div className="flex items-center justify-center gap-4 pt-2">
         <button
           onClick={toggleTimer}
-          className={`px-8 py-3.5 rounded-2xl font-extrabold text-base shadow-xl transition-all flex items-center gap-2 ${
+          className={`px-8 py-3.5 rounded-2xl font-extrabold text-base shadow-xl press-tactile cursor-pointer flex items-center gap-2 ${
             isRunning
               ? 'bg-amber-500 hover:bg-amber-600 text-slate-950'
-              : 'bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-500 hover:to-indigo-500 text-white'
+              : 'bg-indigo-600 hover:bg-indigo-500 text-white'
           }`}
         >
           {isRunning ? <Pause size={20} /> : <Play size={20} />}

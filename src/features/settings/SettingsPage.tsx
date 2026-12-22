@@ -45,6 +45,10 @@ export const SettingsPage: React.FC = () => {
     return localStorage.getItem('nexo_reduce_motion') === 'true';
   });
 
+  useEffect(() => {
+    document.documentElement.classList.toggle('reduce-motion', reduceMotion);
+  }, [reduceMotion]);
+
   const [accentColor, setAccentColor] = useState<string>(() => {
     return localStorage.getItem('nexo_accent_color') || 'indigo';
   });

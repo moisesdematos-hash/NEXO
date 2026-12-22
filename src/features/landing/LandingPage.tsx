@@ -35,7 +35,7 @@ export const LandingPage: React.FC = () => {
   }, [user, loading, navigate]);
 
   return (
-    <div className="min-h-screen flex flex-col bg-slate-950 text-slate-100 selection:bg-indigo-500 selection:text-white transition-colors duration-200">
+    <div className="min-h-screen flex flex-col bg-[#fafafa] dark:bg-[#09090b] text-zinc-900 dark:text-zinc-100 selection:bg-indigo-500 selection:text-white transition-colors duration-200">
       <HeaderNav />
       <main className="flex-1">
         <HeroSection />

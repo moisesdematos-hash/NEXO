@@ -1,335 +1,366 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { 
-  ArrowRight, Sparkles, ShieldCheck, CheckCircle2, UserCheck, 
-  Users, GraduationCap, BookOpen, Check, 
-  Clock, Flame, Brain
+import { motion, AnimatePresence } from 'motion/react';
+import {
+  ArrowRight, Sparkles, ShieldCheck, CheckCircle2, UserCheck,
+  Users, GraduationCap, BookOpen, Check, Clock, Flame, Brain,
 } from 'lucide-react';
 import { useAuth } from '../../../context/AuthContext';
 import { useTranslation } from '../../../i18n';
+import { EASE_OUT_QUINT, SPRING_TAB } from '../../../components/motion/motionTokens';
+
+type PreviewTab = 'family' | 'students' | 'learning' | 'tasks';
 
 export const HeroSection: React.FC = () => {
   const { user } = useAuth();
   const { t } = useTranslation();
-  const [activeTab, setActiveTab] = useState<'family' | 'students' | 'learning' | 'tasks'>('family');
+  const [activeTab, setActiveTab] = useState<PreviewTab>('family');
+
+  const previewTabs: { id: PreviewTab; label: string; icon: React.ReactNode }[] = [
+    { id: 'family', label: t('nav.family'), icon: <Users size={13} /> },
+    { id: 'students', label: t('nav.students'), icon: <GraduationCap size={13} /> },
+    { id: 'learning', label: t('nav.learning'), icon: <BookOpen size={13} /> },
+    { id: 'tasks', label: t('nav.tasks'), icon: <Check size={13} /> },
+  ];
 
   return (
-    <section className="relative pt-12 pb-20 md:pt-20 md:pb-32 overflow-hidden bg-slate-950 text-white">
-      
-      {/* Radiant Ambient Background Glows */}
-      <div className="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[700px] bg-gradient-to-tr from-indigo-600/30 via-purple-600/20 to-pink-600/10 rounded-full blur-[140px] pointer-events-none" />
-      <div className="absolute bottom-10 right-10 w-[400px] h-[400px] bg-blue-600/20 rounded-full blur-[100px] pointer-events-none" />
-      <div className="absolute top-20 left-10 w-[300px] h-[300px] bg-amber-500/15 rounded-full blur-[100px] pointer-events-none" />
+    <section className="relative pt-14 pb-20 md:pt-24 md:pb-32 overflow-hidden bg-[#fafafa] dark:bg-[#09090b] text-zinc-900 dark:text-zinc-100">
+      {/* Subtle architectural radial glow — calm in both Light & Dark */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -top-32 left-1/2 -translate-x-1/2 w-[900px] h-[520px] rounded-full opacity-60 dark:opacity-40 blur-[120px] bg-gradient-to-b from-indigo-500/20 via-violet-500/10 to-transparent"
+      />
+
+      {/* Subtle architectural grid lines */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 opacity-[0.035] dark:opacity-[0.04]"
+        style={{
+          backgroundImage:
+            'linear-gradient(to right, currentColor 1px, transparent 1px), linear-gradient(to bottom, currentColor 1px, transparent 1px)',
+          backgroundSize: '64px 64px',
+          maskImage: 'radial-gradient(ellipse 70% 50% at 50% 0%, black 40%, transparent 100%)',
+        }}
+      />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10">
-        
-        {/* Glowing Official NEXO Master Logo Emblem */}
-        <div className="flex justify-center mb-6 animate-fade-in">
-          <div className="relative group cursor-pointer">
-            <div className="absolute -inset-2 bg-gradient-to-r from-indigo-500 via-purple-500 to-cyan-400 rounded-3xl blur-xl opacity-70 group-hover:opacity-100 transition duration-500 animate-pulse" />
-            <div className="relative w-24 h-24 sm:w-28 sm:h-28 rounded-3xl overflow-hidden border-2 border-indigo-400/40 shadow-2xl shadow-indigo-600/50 bg-slate-950 p-1 transform group-hover:scale-105 transition-transform duration-300">
-              <img
-                src="/logos/nexo-logo-master.jpg"
-                alt="NEXO Official Master Logo"
-                className="w-full h-full object-cover rounded-[20px]"
-              />
-            </div>
-          </div>
-        </div>
+        {/* Refined Pill Badge */}
+        <motion.div
+          initial={{ opacity: 0, y: 12 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.45, ease: EASE_OUT_QUINT }}
+          className="inline-flex flex-wrap items-center justify-center gap-2 px-3.5 py-1.5 rounded-full bg-white/90 dark:bg-white/[0.04] border border-zinc-200/90 dark:border-white/[0.1] text-zinc-700 dark:text-zinc-300 font-medium text-xs mb-8 shadow-[0_1px_2px_rgba(0,0,0,0.04)] backdrop-blur-md"
+        >
+          <span className="w-1.5 h-1.5 rounded-full bg-indigo-500" />
+          <span>{t('landing.featureFamilyTitle')}</span>
+          <span className="text-zinc-300 dark:text-zinc-700">·</span>
+          <span>{t('landing.featureStudyTitle')}</span>
+          <span className="text-zinc-300 dark:text-zinc-700">·</span>
+          <span>{t('landing.featureAiTitle')}</span>
+        </motion.div>
 
-        {/* 3 Pillars Spotlight Badge */}
-        <div className="inline-flex flex-wrap items-center justify-center gap-2 px-4 py-2 rounded-full bg-slate-900/90 border border-indigo-500/40 text-indigo-300 font-bold text-xs sm:text-sm mb-6 shadow-xl backdrop-blur-md animate-fade-in ring-1 ring-white/10">
-          <span className="flex items-center gap-1 text-amber-300">
-            <Users size={14} /> {t('landing.featureFamilyTitle')}
-          </span>
-          <span className="text-slate-600">•</span>
-          <span className="flex items-center gap-1 text-cyan-300">
-            <GraduationCap size={14} /> {t('landing.featureStudyTitle')}
-          </span>
-          <span className="text-slate-600">•</span>
-          <span className="flex items-center gap-1 text-purple-300">
-            <BookOpen size={14} /> {t('landing.featureAiTitle')}
-          </span>
-        </div>
-
-        {/* Hero Main Headline */}
-        <h1 className="text-4xl sm:text-6xl lg:text-7xl font-black tracking-tight leading-[1.1] max-w-5xl mx-auto text-white">
+        {/* Editorial Display Headline */}
+        <motion.h1
+          initial={{ opacity: 0, y: 16 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.5, delay: 0.06, ease: EASE_OUT_QUINT }}
+          className="font-display text-4xl sm:text-6xl lg:text-[68px] font-extrabold tracking-[-0.035em] leading-[1.06] max-w-4xl mx-auto text-zinc-950 dark:text-white"
+        >
           {t('landing.heroTitlePrefix')}{' '}
           <br className="hidden sm:inline" />
-          <span className="bg-gradient-to-r from-indigo-400 via-purple-300 to-amber-300 bg-clip-text text-transparent">
+          <span className="font-editorial italic font-normal text-indigo-600 dark:text-indigo-400 tracking-[-0.01em]">
             {t('landing.heroTitleHighlight')}
           </span>
-        </h1>
+        </motion.h1>
 
         {/* Subtitle */}
-        <p className="mt-6 text-base sm:text-xl text-slate-300 max-w-3xl mx-auto leading-relaxed font-normal">
+        <motion.p
+          initial={{ opacity: 0, y: 14 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.5, delay: 0.12, ease: EASE_OUT_QUINT }}
+          className="mt-6 text-base sm:text-lg text-zinc-600 dark:text-zinc-400 max-w-2xl mx-auto leading-relaxed font-normal"
+        >
           {t('landing.heroSubtitle')}
-        </p>
+        </motion.p>
 
-        {/* Primary High-Converting CTA Buttons */}
-        <div className="mt-10 flex flex-col sm:flex-row items-center justify-center gap-4 max-w-lg mx-auto">
+        {/* Primary CTA Buttons */}
+        <motion.div
+          initial={{ opacity: 0, y: 14 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.5, delay: 0.18, ease: EASE_OUT_QUINT }}
+          className="mt-9 flex flex-col sm:flex-row items-center justify-center gap-3.5 max-w-lg mx-auto"
+        >
           {user ? (
             <Link
               to="/app"
-              className="w-full sm:w-auto px-8 py-4 rounded-2xl bg-gradient-to-r from-indigo-600 via-purple-600 to-indigo-600 hover:from-indigo-500 hover:to-purple-500 text-white font-extrabold text-lg shadow-xl shadow-indigo-600/30 hover:shadow-indigo-600/50 hover:scale-[1.02] transition-all flex items-center justify-center gap-3 group border border-white/20"
+              className="w-full sm:w-auto px-7 py-3.5 rounded-2xl bg-indigo-600 hover:bg-indigo-500 text-white font-semibold text-sm sm:text-base shadow-[inset_0_1px_0_rgba(255,255,255,0.22),0_8px_24px_-6px_rgba(79,70,229,0.5)] border border-indigo-500/40 press-tactile flex items-center justify-center gap-2.5 group"
             >
-              <UserCheck size={22} />
+              <UserCheck size={18} />
               <span>{t('landing.navDashboard')}</span>
-              <ArrowRight size={20} className="group-hover:translate-x-1 transition-transform" />
+              <ArrowRight size={17} className="group-hover:translate-x-0.5 transition-transform duration-150" />
             </Link>
           ) : (
             <>
               <Link
                 to="/register"
-                className="w-full sm:w-auto px-8 py-4 rounded-2xl bg-gradient-to-r from-indigo-600 via-purple-600 to-indigo-600 hover:from-indigo-500 hover:to-purple-500 text-white font-extrabold text-lg shadow-xl shadow-indigo-600/30 hover:shadow-indigo-600/50 hover:scale-[1.02] transition-all flex items-center justify-center gap-3 group border border-white/20"
+                className="w-full sm:w-auto px-7 py-3.5 rounded-2xl bg-indigo-600 hover:bg-indigo-500 text-white font-semibold text-sm sm:text-base shadow-[inset_0_1px_0_rgba(255,255,255,0.22),0_8px_24px_-6px_rgba(79,70,229,0.5)] border border-indigo-500/40 press-tactile flex items-center justify-center gap-2.5 group"
               >
                 <span>{t('landing.heroCtaStart')}</span>
-                <ArrowRight size={20} className="group-hover:translate-x-1 transition-transform text-amber-300" />
+                <ArrowRight size={17} className="group-hover:translate-x-0.5 transition-transform duration-150" />
               </Link>
 
               <Link
                 to="/login"
-                className="w-full sm:w-auto px-8 py-4 rounded-2xl border border-slate-700 bg-slate-900/80 hover:bg-slate-800 text-slate-200 font-extrabold text-lg transition-all backdrop-blur-md shadow-lg flex items-center justify-center gap-3 hover:text-white"
+                className="w-full sm:w-auto px-7 py-3.5 rounded-2xl border border-zinc-300/90 dark:border-white/[0.12] bg-white/90 dark:bg-white/[0.04] hover:bg-zinc-100/90 dark:hover:bg-white/[0.08] text-zinc-800 dark:text-zinc-100 font-semibold text-sm sm:text-base press-tactile backdrop-blur-md shadow-[0_1px_2px_rgba(0,0,0,0.04)] flex items-center justify-center gap-2.5"
               >
-                <svg className="w-5 h-5 shrink-0" viewBox="0 0 24 24">
-                  <path
-                    fill="#4285F4"
-                    d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17z"
-                  />
-                  <path
-                    fill="#34A853"
-                    d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.1-6.72-4.93H1.29v3.15C3.26 21.3 7.31 24 12 24z"
-                  />
-                  <path
-                    fill="#FBBC05"
-                    d="M5.28 14.27c-.25-.72-.38-1.49-.38-2.27s.13-1.55.38-2.27V6.58H1.29C.47 8.2.0 10.04.0 12s.47 3.8 1.29 5.42l3.99-3.15z"
-                  />
-                  <path
-                    fill="#EA4335"
-                    d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.58l3.99 3.15c.95-2.83 3.6-4.98 6.72-4.98z"
-                  />
+                <svg className="w-4.5 h-4.5 shrink-0" viewBox="0 0 24 24">
+                  <path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17z" />
+                  <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.1-6.72-4.93H1.29v3.15C3.26 21.3 7.31 24 12 24z" />
+                  <path fill="#FBBC05" d="M5.28 14.27c-.25-.72-.38-1.49-.38-2.27s.13-1.55.38-2.27V6.58H1.29C.47 8.2.0 10.04.0 12s.47 3.8 1.29 5.42l3.99-3.15z" />
+                  <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.58l3.99 3.15c.95-2.83 3.6-4.98 6.72-4.98z" />
                 </svg>
                 <span>{t('landing.navLogin')}</span>
               </Link>
             </>
           )}
-        </div>
+        </motion.div>
 
-        {/* Trust & Guarantee Badges */}
-        <div className="mt-8 flex flex-wrap items-center justify-center gap-6 text-xs sm:text-sm text-slate-400 font-medium">
-          <div className="flex items-center gap-2">
-            <CheckCircle2 size={18} className="text-emerald-400" />
-            <span>{t('common.free')}</span>
-          </div>
-          <div className="flex items-center gap-2">
-            <ShieldCheck size={18} className="text-indigo-400" />
-            <span>{t('landing.featureSecurityTitle')}</span>
-          </div>
-          <div className="flex items-center gap-2">
-            <Sparkles size={18} className="text-amber-400" />
-            <span>Google Gemini IA Nativo</span>
-          </div>
-        </div>
+        {/* Minimalist Trust Row */}
+        <motion.div
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ duration: 0.5, delay: 0.24, ease: EASE_OUT_QUINT }}
+          className="mt-7 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-xs text-zinc-500 dark:text-zinc-400 font-medium"
+        >
+          <span className="flex items-center gap-1.5">
+            <CheckCircle2 size={14} className="text-emerald-500" />
+            {t('common.free')}
+          </span>
+          <span className="flex items-center gap-1.5">
+            <ShieldCheck size={14} className="text-indigo-500" />
+            {t('landing.featureSecurityTitle')}
+          </span>
+          <span className="flex items-center gap-1.5">
+            <Sparkles size={14} className="text-amber-500" />
+            46 Cursos &amp; 26 Mentores IA
+          </span>
+        </motion.div>
 
-        {/* Live Interactive Application Preview */}
-        <div className="mt-14 max-w-5xl mx-auto rounded-3xl p-3 sm:p-4 bg-gradient-to-b from-indigo-500/20 via-slate-800/40 to-slate-900/80 border border-slate-700/80 shadow-2xl backdrop-blur-xl">
-          <div className="rounded-2xl overflow-hidden bg-slate-950 border border-slate-800 text-left shadow-2xl">
-            
-            {/* Window Topbar with the 3 Pillars */}
-            <div className="flex flex-col sm:flex-row items-center justify-between px-4 py-3 bg-slate-900/90 border-b border-slate-800 gap-3">
+        {/* Live Interactive Application Preview Window */}
+        <motion.div
+          initial={{ opacity: 0, y: 24 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6, delay: 0.26, ease: EASE_OUT_QUINT }}
+          className="mt-14 max-w-5xl mx-auto rounded-[28px] p-2 sm:p-2.5 bg-zinc-200/70 dark:bg-white/[0.04] border border-zinc-300/70 dark:border-white/[0.09] shadow-[0_24px_64px_-16px_rgba(9,9,11,0.14)] dark:shadow-[0_32px_80px_-16px_rgba(0,0,0,0.8)]"
+        >
+          <div className="rounded-[20px] overflow-hidden bg-white dark:bg-[#111114] border border-zinc-200/80 dark:border-white/[0.08] text-left">
+            {/* Window Topbar */}
+            <div className="flex flex-col sm:flex-row items-center justify-between px-4 py-3 bg-zinc-50/90 dark:bg-zinc-950/80 border-b border-zinc-200/70 dark:border-white/[0.07] gap-3">
               <div className="flex items-center gap-2">
-                <div className="w-3 h-3 rounded-full bg-rose-500" />
-                <div className="w-3 h-3 rounded-full bg-amber-500" />
-                <div className="w-3 h-3 rounded-full bg-emerald-500" />
-                <span className="ml-2 text-xs text-slate-400 font-mono hidden sm:inline">nexo.app / demonstracao-ao-vivo</span>
+                <div className="w-2.5 h-2.5 rounded-full bg-zinc-300 dark:bg-zinc-700" />
+                <div className="w-2.5 h-2.5 rounded-full bg-zinc-300 dark:bg-zinc-700" />
+                <div className="w-2.5 h-2.5 rounded-full bg-zinc-300 dark:bg-zinc-700" />
+                <span className="ml-2 text-[11px] text-zinc-500 dark:text-zinc-400 font-mono hidden sm:inline">
+                  nexo.app / workspace
+                </span>
               </div>
 
-              {/* Interactive Tabs for the 3 Themes */}
-              <div className="flex flex-wrap items-center gap-1 bg-slate-950 p-1 rounded-xl border border-slate-800 text-[11px] font-bold">
-                <button
-                  onClick={() => setActiveTab('family')}
-                  className={`px-3 py-1.5 rounded-lg transition-all flex items-center gap-1.5 ${
-                    activeTab === 'family' ? 'bg-amber-500 text-slate-950 font-black shadow' : 'text-slate-400 hover:text-white'
-                  }`}
-                >
-                  <Users size={13} /> 👨‍👩‍👧 Família
-                </button>
-                <button
-                  onClick={() => setActiveTab('students')}
-                  className={`px-3 py-1.5 rounded-lg transition-all flex items-center gap-1.5 ${
-                    activeTab === 'students' ? 'bg-cyan-500 text-slate-950 font-black shadow' : 'text-slate-400 hover:text-white'
-                  }`}
-                >
-                  <GraduationCap size={13} /> 🎓 Estudantes
-                </button>
-                <button
-                  onClick={() => setActiveTab('learning')}
-                  className={`px-3 py-1.5 rounded-lg transition-all flex items-center gap-1.5 ${
-                    activeTab === 'learning' ? 'bg-purple-500 text-white font-black shadow' : 'text-slate-400 hover:text-white'
-                  }`}
-                >
-                  <BookOpen size={13} /> 🧠 Aprender
-                </button>
-                <button
-                  onClick={() => setActiveTab('tasks')}
-                  className={`px-3 py-1.5 rounded-lg transition-all flex items-center gap-1.5 ${
-                    activeTab === 'tasks' ? 'bg-indigo-600 text-white shadow' : 'text-slate-400 hover:text-white'
-                  }`}
-                >
-                  <Check size={13} /> ⚡ Tarefas &amp; Voz
-                </button>
+              {/* Sliding Pill Interactive Tabs (layoutId) */}
+              <div className="flex flex-wrap items-center gap-1 bg-zinc-200/70 dark:bg-white/[0.04] p-1 rounded-xl border border-zinc-200/80 dark:border-white/[0.06] text-xs font-semibold">
+                {previewTabs.map((tab) => {
+                  const isActive = activeTab === tab.id;
+                  return (
+                    <button
+                      key={tab.id}
+                      type="button"
+                      onClick={() => setActiveTab(tab.id)}
+                      className={`relative px-3 py-1.5 rounded-lg transition-colors duration-150 flex items-center gap-1.5 cursor-pointer ${
+                        isActive
+                          ? 'text-zinc-950 dark:text-white'
+                          : 'text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-200'
+                      }`}
+                    >
+                      {isActive && (
+                        <motion.div
+                          layoutId="hero-preview-tab"
+                          transition={SPRING_TAB}
+                          className="absolute inset-0 rounded-lg bg-white dark:bg-zinc-800 border border-zinc-200/70 dark:border-white/[0.1] shadow-[0_1px_2px_rgba(0,0,0,0.06)]"
+                        />
+                      )}
+                      <span className="relative z-10 inline-flex items-center gap-1.5">
+                        {tab.icon}
+                        <span>{tab.label}</span>
+                      </span>
+                    </button>
+                  );
+                })}
               </div>
             </div>
 
-            {/* Tab Preview Content */}
-            <div className="p-6 sm:p-8 min-h-[280px] flex items-center justify-center">
-              
-              {/* 1. ABA FAMÍLIA */}
-              {activeTab === 'family' && (
-                <div className="w-full space-y-4 animate-fade-in">
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                    {/* Cartão Finanças */}
-                    <div className="p-4 rounded-2xl bg-slate-900 border border-slate-800 space-y-3">
+            {/* Animated Tab Content */}
+            <div className="p-6 sm:p-8 min-h-[260px] flex items-center justify-center">
+              <AnimatePresence mode="wait">
+                {activeTab === 'family' && (
+                  <motion.div
+                    key="family"
+                    initial={{ opacity: 0, y: 6 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0, y: -4 }}
+                    transition={{ duration: 0.2, ease: EASE_OUT_QUINT }}
+                    className="w-full grid grid-cols-1 md:grid-cols-2 gap-4"
+                  >
+                    <div className="p-5 rounded-2xl bg-zinc-50 dark:bg-zinc-900/80 border border-zinc-200/80 dark:border-white/[0.07] space-y-3">
                       <div className="flex items-center justify-between text-xs">
-                        <span className="font-extrabold text-amber-400 flex items-center gap-1.5">
-                          <Users size={16} /> Orçamento Familiar • Setembro
+                        <span className="font-semibold text-zinc-900 dark:text-zinc-100 flex items-center gap-1.5">
+                          <Users size={15} className="text-amber-500" /> Orçamento Familiar
                         </span>
-                        <span className="font-bold text-slate-300">540€ / 1.100€</span>
+                        <span className="font-mono-tabular font-semibold text-zinc-600 dark:text-zinc-300">
+                          540€ / 1.100€
+                        </span>
                       </div>
-                      <div className="w-full bg-slate-950 rounded-full h-2.5">
-                        <div className="bg-gradient-to-r from-amber-400 to-emerald-400 h-2.5 rounded-full w-[49%]" />
+                      <div className="w-full bg-zinc-200/80 dark:bg-white/[0.08] rounded-full h-2 overflow-hidden">
+                        <div className="bg-indigo-600 dark:bg-indigo-400 h-2 rounded-full w-[49%]" />
                       </div>
-                      <div className="flex items-center justify-between text-[11px] text-slate-400 pt-1">
-                        <span>🛒 Supermercado: 210€</span>
-                        <span>🏠 Renda/Luz: 330€</span>
-                        <span className="text-emerald-400 font-bold">560€ Restante</span>
+                      <div className="flex items-center justify-between text-[11px] text-zinc-500 dark:text-zinc-400 pt-1 tabular-nums">
+                        <span>Supermercado: 210€</span>
+                        <span>Casa: 330€</span>
+                        <span className="text-emerald-600 dark:text-emerald-400 font-semibold">560€ livre</span>
                       </div>
                     </div>
 
-                    {/* Cartão Chat Família & IA */}
-                    <div className="p-4 rounded-2xl bg-slate-900 border border-slate-800 space-y-2 text-xs">
-                      <div className="flex items-center justify-between text-indigo-400 font-bold">
-                        <span className="flex items-center gap-1">
-                          <Sparkles size={13} className="text-amber-400" /> Assistente IA da Casa
-                        </span>
-                        <span className="text-[10px] text-slate-500">Hoje</span>
-                      </div>
-                      <p className="text-slate-200">
-                        &quot;Sugeri a ementa da semana (Bacalhau com Legumes &amp; Frango Assado) e já adicionei 6 ingredientes à lista de compras da família!&quot;
-                      </p>
-                      <div className="flex items-center gap-2 pt-1 text-[10px]">
-                        <span className="px-2 py-0.5 rounded-md bg-amber-950 text-amber-300 border border-amber-800/50">
-                          ✓ Lista Sincronizada
-                        </span>
-                        <span className="px-2 py-0.5 rounded-md bg-indigo-950 text-indigo-300 border border-indigo-800/50">
-                          ✓ Ementa Pronta
-                        </span>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              )}
-
-              {/* 2. ABA ESTUDANTES */}
-              {activeTab === 'students' && (
-                <div className="w-full space-y-4 animate-fade-in">
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                    {/* Mentores IA */}
-                    <div className="p-4 rounded-2xl bg-slate-900 border border-slate-800 space-y-3">
-                      <div className="flex items-center justify-between text-xs">
-                        <span className="font-extrabold text-cyan-400 flex items-center gap-1.5">
-                          <GraduationCap size={16} /> Mentor IA • Matemática &amp; Física
-                        </span>
-                        <span className="px-2 py-0.5 rounded-full bg-cyan-950 text-cyan-300 text-[10px] font-bold">Ativo</span>
-                      </div>
-                      <p className="text-xs text-slate-200">
-                        &quot;Aqui está a explicação passo a passo da regra de três simples e equações de 2º grau com 3 exercícios para treinares antes do teste.&quot;
-                      </p>
-                      <div className="flex items-center gap-2 text-[10px]">
-                        <span className="px-2 py-0.5 rounded-md bg-slate-950 text-emerald-400 border border-slate-800 font-bold">
-                          ✓ Simulador de Exame: Nota 17.5/20
-                        </span>
-                      </div>
-                    </div>
-
-                    {/* Modo Pomodoro & Médias */}
-                    <div className="p-4 rounded-2xl bg-slate-900 border border-slate-800 space-y-2 text-xs">
+                    <div className="p-5 rounded-2xl bg-zinc-50 dark:bg-zinc-900/80 border border-zinc-200/80 dark:border-white/[0.07] space-y-2.5 text-xs">
                       <div className="flex items-center justify-between">
-                        <span className="font-extrabold text-slate-200 flex items-center gap-1.5">
-                          <Clock size={14} className="text-rose-400" /> Pomodoro de Foco
+                        <span className="font-semibold text-indigo-600 dark:text-indigo-400 flex items-center gap-1.5">
+                          <Sparkles size={14} /> Assistente IA da Casa
                         </span>
-                        <span className="font-mono text-rose-400 font-bold">25:00 • Som Binaural</span>
+                        <span className="text-[10px] text-zinc-400">Agora</span>
                       </div>
-                      <div className="p-2.5 rounded-xl bg-slate-950 border border-slate-800 flex items-center justify-between text-[11px]">
-                        <span>Calculadora de Média Final:</span>
-                        <span className="text-cyan-300 font-bold">Precisas de 14 valores no exame</span>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              )}
-
-              {/* 3. ABA APRENDER */}
-              {activeTab === 'learning' && (
-                <div className="w-full space-y-4 animate-fade-in">
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                    {/* Trilha de Aprendizagem */}
-                    <div className="p-4 rounded-2xl bg-slate-900 border border-slate-800 space-y-3">
-                      <div className="flex items-center justify-between text-xs">
-                        <span className="font-extrabold text-purple-400 flex items-center gap-1.5">
-                          <Brain size={16} /> Curso Gerado: Finanças &amp; Investimentos
-                        </span>
-                        <span className="font-bold text-emerald-400 text-[11px]">Módulo 3 de 6</span>
-                      </div>
-                      <div className="w-full bg-slate-950 rounded-full h-2">
-                        <div className="bg-gradient-to-r from-purple-500 to-indigo-400 h-2 rounded-full w-[50%]" />
-                      </div>
-                      <p className="text-xs text-slate-300">
-                        Próxima lição: Como criar um fundo de emergência e calcular juros compostos.
+                      <p className="text-zinc-700 dark:text-zinc-300 leading-relaxed">
+                        &ldquo;Planeamento semanal pronto: 5 refeições equilibradas e 6 ingredientes adicionados automaticamente à lista partilhada.&rdquo;
                       </p>
-                    </div>
-
-                    {/* Livros & Leituras */}
-                    <div className="p-4 rounded-2xl bg-slate-900 border border-slate-800 space-y-2 text-xs">
-                      <div className="flex items-center justify-between">
-                        <span className="font-extrabold text-amber-400 flex items-center gap-1.5">
-                          <BookOpen size={14} /> Meta Anual de Leitura
+                      <div className="flex items-center gap-2 pt-1 text-[10px] font-semibold">
+                        <span className="px-2 py-0.5 rounded-md bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 border border-emerald-500/20">
+                          Lista Sincronizada
                         </span>
-                        <span className="font-bold text-slate-300">8 / 12 Livros</span>
+                        <span className="px-2 py-0.5 rounded-md bg-indigo-500/10 text-indigo-700 dark:text-indigo-300 border border-indigo-500/20">
+                          Ementa Ativa
+                        </span>
                       </div>
-                      <div className="p-2 rounded-xl bg-slate-950 border border-slate-800 flex items-center justify-between text-[11px]">
-                        <span>Livro Atual: Hábitos Atómicos</span>
-                        <span className="text-amber-400 font-bold">Pág. 142/280</span>
+                    </div>
+                  </motion.div>
+                )}
+
+                {activeTab === 'students' && (
+                  <motion.div
+                    key="students"
+                    initial={{ opacity: 0, y: 6 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0, y: -4 }}
+                    transition={{ duration: 0.2, ease: EASE_OUT_QUINT }}
+                    className="w-full grid grid-cols-1 md:grid-cols-2 gap-4"
+                  >
+                    <div className="p-5 rounded-2xl bg-zinc-50 dark:bg-zinc-900/80 border border-zinc-200/80 dark:border-white/[0.07] space-y-3">
+                      <div className="flex items-center justify-between text-xs">
+                        <span className="font-semibold text-zinc-900 dark:text-zinc-100 flex items-center gap-1.5">
+                          <GraduationCap size={15} className="text-cyan-500" /> Mentor IA • Matemática &amp; Física
+                        </span>
+                        <span className="px-2 py-0.5 rounded-full bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 text-[10px] font-semibold">
+                          Online
+                        </span>
                       </div>
-                      <span className="text-[10px] text-slate-400 block">✓ Resumo dos pontos-chave gerado pela IA</span>
-                    </div>
-                  </div>
-                </div>
-              )}
-
-              {/* 4. ABA TAREFAS & VOZ */}
-              {activeTab === 'tasks' && (
-                <div className="w-full space-y-3 animate-fade-in">
-                  <div className="p-4 rounded-2xl bg-slate-900 border border-slate-800 flex flex-col sm:flex-row items-center justify-between text-xs gap-3">
-                    <div className="space-y-1 text-left w-full sm:w-auto">
-                      <span className="font-extrabold text-white block">⚡ Briefing Matinal &amp; Tarefas do Dia</span>
-                      <span className="text-slate-400 text-[11px]">Dite tarefas com voz natural ou sincronize com o calendário</span>
-                    </div>
-
-                    <div className="flex items-center gap-2">
-                      <span className="px-3 py-1 rounded-xl bg-indigo-950 text-indigo-300 border border-indigo-800/60 flex items-center gap-1.5 font-bold">
-                        <Flame size={13} className="text-amber-400" /> 5 Tarefas Concluídas (+120 XP)
+                      <p className="text-xs text-zinc-600 dark:text-zinc-300 leading-relaxed">
+                        &ldquo;Demonstração passo a passo das derivadas compostas com 3 exercícios práticos calibrados para o teu nível académico.&rdquo;
+                      </p>
+                      <span className="inline-block px-2.5 py-1 rounded-lg bg-white dark:bg-zinc-950 text-emerald-600 dark:text-emerald-400 border border-zinc-200 dark:border-white/[0.08] text-[11px] font-semibold tabular-nums">
+                        Simulador de Exame: 17.5 / 20
                       </span>
                     </div>
-                  </div>
-                </div>
-              )}
 
+                    <div className="p-5 rounded-2xl bg-zinc-50 dark:bg-zinc-900/80 border border-zinc-200/80 dark:border-white/[0.07] space-y-3 text-xs">
+                      <div className="flex items-center justify-between">
+                        <span className="font-semibold text-zinc-900 dark:text-zinc-100 flex items-center gap-1.5">
+                          <Clock size={14} className="text-rose-500" /> Pomodoro de Foco
+                        </span>
+                        <span className="font-mono-tabular text-rose-600 dark:text-rose-400 font-semibold">
+                          25:00 · Som Binaural
+                        </span>
+                      </div>
+                      <div className="p-3 rounded-xl bg-white dark:bg-zinc-950 border border-zinc-200/80 dark:border-white/[0.08] flex items-center justify-between text-[11px]">
+                        <span className="text-zinc-600 dark:text-zinc-400">Nota necessária no exame:</span>
+                        <span className="text-indigo-600 dark:text-indigo-400 font-semibold tabular-nums">14.0 valores</span>
+                      </div>
+                    </div>
+                  </motion.div>
+                )}
+
+                {activeTab === 'learning' && (
+                  <motion.div
+                    key="learning"
+                    initial={{ opacity: 0, y: 6 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0, y: -4 }}
+                    transition={{ duration: 0.2, ease: EASE_OUT_QUINT }}
+                    className="w-full grid grid-cols-1 md:grid-cols-2 gap-4"
+                  >
+                    <div className="p-5 rounded-2xl bg-zinc-50 dark:bg-zinc-900/80 border border-zinc-200/80 dark:border-white/[0.07] space-y-3">
+                      <div className="flex items-center justify-between text-xs">
+                        <span className="font-semibold text-zinc-900 dark:text-zinc-100 flex items-center gap-1.5">
+                          <Brain size={15} className="text-violet-500" /> Curso: Finanças &amp; Investimentos
+                        </span>
+                        <span className="font-semibold text-emerald-600 dark:text-emerald-400 text-[11px] tabular-nums">
+                          Módulo 5 / 10
+                        </span>
+                      </div>
+                      <div className="w-full bg-zinc-200/80 dark:bg-white/[0.08] rounded-full h-2 overflow-hidden">
+                        <div className="bg-violet-600 dark:bg-violet-400 h-2 rounded-full w-[50%]" />
+                      </div>
+                      <p className="text-xs text-zinc-600 dark:text-zinc-400">
+                        46 cursos completos de 10 módulos prontos a iniciar sem gastar tokens.
+                      </p>
+                    </div>
+
+                    <div className="p-5 rounded-2xl bg-zinc-50 dark:bg-zinc-900/80 border border-zinc-200/80 dark:border-white/[0.07] space-y-2.5 text-xs">
+                      <div className="flex items-center justify-between">
+                        <span className="font-semibold text-zinc-900 dark:text-zinc-100 flex items-center gap-1.5">
+                          <BookOpen size={14} className="text-amber-500" /> Meta Anual de Leitura
+                        </span>
+                        <span className="font-semibold text-zinc-600 dark:text-zinc-300 tabular-nums">8 / 12 Livros</span>
+                      </div>
+                      <div className="p-3 rounded-xl bg-white dark:bg-zinc-950 border border-zinc-200/80 dark:border-white/[0.08] flex items-center justify-between text-[11px]">
+                        <span className="text-zinc-700 dark:text-zinc-300">Hábitos Atómicos</span>
+                        <span className="text-amber-600 dark:text-amber-400 font-semibold tabular-nums">Pág. 142 / 280</span>
+                      </div>
+                    </div>
+                  </motion.div>
+                )}
+
+                {activeTab === 'tasks' && (
+                  <motion.div
+                    key="tasks"
+                    initial={{ opacity: 0, y: 6 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0, y: -4 }}
+                    transition={{ duration: 0.2, ease: EASE_OUT_QUINT }}
+                    className="w-full p-5 rounded-2xl bg-zinc-50 dark:bg-zinc-900/80 border border-zinc-200/80 dark:border-white/[0.07] flex flex-col sm:flex-row items-start sm:items-center justify-between text-xs gap-4"
+                  >
+                    <div className="space-y-1">
+                      <span className="font-semibold text-zinc-900 dark:text-white text-sm block">
+                        Briefing Matinal &amp; Tarefas do Dia
+                      </span>
+                      <span className="text-zinc-500 dark:text-zinc-400">
+                        Dite tarefas por voz natural, organize blocos de foco e sincronize com o calendário.
+                      </span>
+                    </div>
+
+                    <span className="px-3 py-1.5 rounded-xl bg-indigo-500/10 text-indigo-700 dark:text-indigo-300 border border-indigo-500/20 flex items-center gap-1.5 font-semibold shrink-0 tabular-nums">
+                      <Flame size={14} className="text-amber-500" /> 5 Concluídas · +120 XP
+                    </span>
+                  </motion.div>
+                )}
+              </AnimatePresence>
             </div>
-
           </div>
-        </div>
-
+        </motion.div>
       </div>
     </section>
   );

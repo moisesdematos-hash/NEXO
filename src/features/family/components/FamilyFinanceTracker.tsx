@@ -124,7 +124,7 @@ export const FamilyFinanceTracker: React.FC = () => {
         <div className="flex items-center justify-between text-xs">
           <span className="font-extrabold text-slate-700 dark:text-slate-300 flex items-center gap-1.5">
             <TrendingUp size={16} className="text-emerald-500" />
-            Total Gasto no Mês: <strong className="text-slate-900 dark:text-white text-sm">{totalSpent.toFixed(2)} €</strong>
+            Total Gasto no Mês: <strong className="text-slate-900 dark:text-white text-sm tabular-nums">{totalSpent.toFixed(2)} €</strong>
           </span>
 
           <div className="flex items-center gap-1.5">

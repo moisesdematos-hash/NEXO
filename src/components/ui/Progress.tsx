@@ -19,8 +19,8 @@ export const Progress: React.FC<ProgressProps> = ({
 
   const heights = {
     sm: 'h-1.5',
-    md: 'h-2.5',
-    lg: 'h-4',
+    md: 'h-2',
+    lg: 'h-3',
   };
 
   const colors = {
@@ -32,15 +32,18 @@ export const Progress: React.FC<ProgressProps> = ({
   return (
     <div className="w-full space-y-1.5">
       {(label || showPercent) && (
-        <div className="flex items-center justify-between text-xs font-semibold text-slate-700 dark:text-slate-300">
+        <div className="flex items-center justify-between text-xs font-semibold text-zinc-700 dark:text-zinc-300">
           <span>{label}</span>
-          {showPercent && <span>{Math.round(normalizedValue)}%</span>}
+          {showPercent && <span className="tabular-nums">{Math.round(normalizedValue)}%</span>}
         </div>
       )}
-      <div className={`w-full bg-slate-200 dark:bg-slate-700 rounded-full overflow-hidden ${heights[size]}`}>
+      <div className={`w-full bg-zinc-200/80 dark:bg-white/[0.08] rounded-full overflow-hidden ${heights[size]}`}>
         <div
-          className={`h-full ${colors[color]} transition-all duration-300 ease-out rounded-full`}
-          style={{ width: `${normalizedValue}%` }}
+          className={`h-full ${colors[color]} rounded-full`}
+          style={{
+            width: `${normalizedValue}%`,
+            transition: 'width 420ms var(--ease-out-quint)',
+          }}
           role="progressbar"
           aria-valuenow={normalizedValue}
           aria-valuemin={0}

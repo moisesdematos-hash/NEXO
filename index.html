@@ -41,6 +41,12 @@
     <meta name="apple-mobile-web-app-title" content="NEXO" />
     <link rel="manifest" href="/manifest.json" />
     <link rel="apple-touch-icon" href="/logos/nexo-logo-master.jpg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
     <script>
       (function() {
         try {
@@ -53,6 +59,9 @@
           }
           if (localStorage.getItem('nexo-simple-mode') === 'true') {
             document.documentElement.classList.add('simple-mode');
+          }
+          if (localStorage.getItem('nexo_reduce_motion') === 'true') {
+            document.documentElement.classList.add('reduce-motion');
           }
         } catch (e) {}
       })();

@@ -1,161 +1,143 @@
 import React, { useState } from 'react';
-import { Calculator, Clock, DollarSign, Sparkles, TrendingUp } from 'lucide-react';
+import { Calculator, Clock, DollarSign, Sparkles, TrendingUp, ArrowRight } from 'lucide-react';
 import { Link } from 'react-router-dom';
+import { MotionReveal, AnimatedNumber } from '../../../components/motion';
 
 export const ProductivityCalculatorSection: React.FC = () => {
   const [hoursPerWeek, setHoursPerWeek] = useState<number>(6);
   const [familyMembers, setFamilyMembers] = useState<number>(2);
 
-  // Calculations
   const hoursSavedPerYear = Math.round(hoursPerWeek * 52 * 0.65);
   const moneySavedPerYear = Math.round(familyMembers * 15 * 12);
   const tasksAutomated = Math.round(hoursPerWeek * 18);
 
   return (
-    <section id="calculadora" className="py-20 bg-white dark:bg-slate-900 border-t border-slate-200 dark:border-slate-800 relative overflow-hidden">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        
-        {/* Header */}
-        <div className="text-center max-w-3xl mx-auto mb-14">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-500/10 border border-blue-500/20 text-blue-600 dark:text-blue-400 text-xs font-bold uppercase tracking-wider mb-3">
-            <Calculator size={14} />
-            <span>Simulador de Poupança &amp; Impacto Real</span>
+    <section
+      id="calculadora"
+      className="py-20 md:py-28 bg-[#fafafa] dark:bg-[#09090b] text-zinc-900 dark:text-zinc-100 border-t border-zinc-200/80 dark:border-white/[0.07]"
+    >
+      <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+        <MotionReveal className="text-center max-w-2xl mx-auto mb-14 space-y-3">
+          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-indigo-500/10 border border-indigo-500/20 text-indigo-600 dark:text-indigo-400 text-xs font-semibold">
+            <Calculator size={13} />
+            <span>Simulador de Impacto Real</span>
           </div>
-          <h2 className="text-3xl sm:text-4xl font-black text-slate-900 dark:text-white tracking-tight">
-            Quanto tempo e dinheiro vais poupar com o NEXO?
+          <h2 className="font-display text-3xl sm:text-4xl font-extrabold tracking-[-0.03em] text-zinc-950 dark:text-white">
+            Quanto tempo e dinheiro poupas com o NEXO?
           </h2>
-          <p className="mt-3 text-slate-600 dark:text-slate-400 text-base">
-            Muda os valores abaixo e calcula o impacto imediato da centralização no teu dia a dia.
+          <p className="text-zinc-600 dark:text-zinc-400 text-sm sm:text-base">
+            Ajusta os valores abaixo para ver o impacto anual da centralização no teu dia a dia.
           </p>
-        </div>
+        </MotionReveal>
 
-        {/* Calculator Widget Card */}
-        <div className="max-w-4xl mx-auto bg-gradient-to-br from-slate-900 via-indigo-950 to-slate-900 rounded-3xl p-6 sm:p-10 border border-indigo-500/40 shadow-2xl text-white">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-            
-            {/* Controls Left Column */}
-            <div className="lg:col-span-6 space-y-6">
-              
-              {/* Slider 1: Hours spent organizing */}
-              <div>
-                <div className="flex justify-between items-center mb-2">
-                  <label className="text-sm font-semibold text-indigo-200">
-                    Horas gastas por semana a organizar rotinas/gastos:
-                  </label>
-                  <span className="text-xl font-extrabold text-blue-400 bg-blue-500/20 px-3 py-1 rounded-xl border border-blue-500/30">
-                    {hoursPerWeek}h / sem
+        <MotionReveal delay={0.08}>
+          <div className="surface-card rounded-3xl p-6 sm:p-10">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+              {/* Controls */}
+              <div className="lg:col-span-6 space-y-7">
+                <div className="space-y-2.5">
+                  <div className="flex justify-between items-center gap-2">
+                    <label className="text-xs sm:text-sm font-medium text-zinc-700 dark:text-zinc-300">
+                      Horas semanais a organizar rotinas e contas
+                    </label>
+                    <span className="text-sm font-mono-tabular font-bold text-indigo-600 dark:text-indigo-400 bg-indigo-500/10 px-2.5 py-1 rounded-lg border border-indigo-500/20 shrink-0">
+                      {hoursPerWeek}h / sem
+                    </span>
+                  </div>
+                  <input
+                    type="range"
+                    min={1}
+                    max={20}
+                    value={hoursPerWeek}
+                    onChange={(e) => setHoursPerWeek(Number(e.target.value))}
+                    className="w-full h-2 bg-zinc-200 dark:bg-zinc-800 rounded-full appearance-none cursor-pointer accent-indigo-600 dark:accent-indigo-500"
+                  />
+                  <div className="flex justify-between text-[11px] text-zinc-400 font-medium tabular-nums">
+                    <span>1h</span>
+                    <span>10h</span>
+                    <span>20h+</span>
+                  </div>
+                </div>
+
+                <div className="space-y-2.5">
+                  <div className="flex justify-between items-center gap-2">
+                    <label className="text-xs sm:text-sm font-medium text-zinc-700 dark:text-zinc-300">
+                      Pessoas na casa ou equipa
+                    </label>
+                    <span className="text-sm font-mono-tabular font-bold text-violet-600 dark:text-violet-400 bg-violet-500/10 px-2.5 py-1 rounded-lg border border-violet-500/20 shrink-0">
+                      {familyMembers} {familyMembers === 1 ? 'Pessoa' : 'Pessoas'}
+                    </span>
+                  </div>
+                  <input
+                    type="range"
+                    min={1}
+                    max={6}
+                    value={familyMembers}
+                    onChange={(e) => setFamilyMembers(Number(e.target.value))}
+                    className="w-full h-2 bg-zinc-200 dark:bg-zinc-800 rounded-full appearance-none cursor-pointer accent-violet-600 dark:accent-violet-500"
+                  />
+                  <div className="flex justify-between text-[11px] text-zinc-400 font-medium tabular-nums">
+                    <span>1 Pessoa</span>
+                    <span>3 Pessoas</span>
+                    <span>6+ Pessoas</span>
+                  </div>
+                </div>
+
+                <div className="p-4 rounded-2xl bg-zinc-50 dark:bg-white/[0.03] border border-zinc-200/80 dark:border-white/[0.07] text-xs text-zinc-600 dark:text-zinc-400 leading-relaxed flex items-start gap-2.5">
+                  <Sparkles size={15} className="text-amber-500 shrink-0 mt-0.5" />
+                  <span>
+                    Ao reunir tarefas, agenda, estudo e orçamento familiar num só lugar, eliminas apps pagas duplicadas e reduzes a fricção diária.
                   </span>
                 </div>
-                <input
-                  type="range"
-                  min={1}
-                  max={20}
-                  value={hoursPerWeek}
-                  onChange={(e) => setHoursPerWeek(Number(e.target.value))}
-                  className="w-full h-3 bg-slate-800 rounded-lg appearance-none cursor-pointer accent-blue-500"
-                />
-                <div className="flex justify-between text-[11px] text-slate-400 mt-1 font-medium">
-                  <span>1h (Mínimo)</span>
-                  <span>10h (Médio)</span>
-                  <span>20h+ (Muito caos)</span>
-                </div>
               </div>
 
-              {/* Slider 2: Family members */}
-              <div>
-                <div className="flex justify-between items-center mb-2">
-                  <label className="text-sm font-semibold text-indigo-200">
-                    Pessoas/Membros na casa ou equipa:
-                  </label>
-                  <span className="text-xl font-extrabold text-purple-400 bg-purple-500/20 px-3 py-1 rounded-xl border border-purple-500/30">
-                    {familyMembers} {familyMembers === 1 ? 'Pessoa' : 'Pessoas'}
-                  </span>
-                </div>
-                <input
-                  type="range"
-                  min={1}
-                  max={6}
-                  value={familyMembers}
-                  onChange={(e) => setFamilyMembers(Number(e.target.value))}
-                  className="w-full h-3 bg-slate-800 rounded-lg appearance-none cursor-pointer accent-purple-500"
-                />
-                <div className="flex justify-between text-[11px] text-slate-400 mt-1 font-medium">
-                  <span>1 Pessoa</span>
-                  <span>3 Pessoas</span>
-                  <span>6+ Família Numerosa</span>
-                </div>
-              </div>
+              {/* Animated Readouts */}
+              <div className="lg:col-span-6 space-y-3.5">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                  <div className="p-5 rounded-2xl bg-zinc-50 dark:bg-zinc-900/90 border border-zinc-200/80 dark:border-white/[0.07] space-y-1.5">
+                    <div className="flex items-center gap-1.5 text-xs font-medium text-zinc-500 dark:text-zinc-400">
+                      <Clock size={14} className="text-indigo-500" />
+                      <span>Tempo Recuperado / Ano</span>
+                    </div>
+                    <div className="font-display text-3xl sm:text-4xl font-extrabold text-zinc-950 dark:text-white tracking-tight">
+                      <AnimatedNumber value={hoursSavedPerYear} format={(v) => `${Math.round(v)}h`} />
+                    </div>
+                  </div>
 
-              <div className="p-4 rounded-2xl bg-indigo-900/40 border border-indigo-500/30 text-xs text-indigo-200 leading-relaxed flex items-start gap-2.5">
-                <Sparkles size={18} className="text-amber-400 shrink-0 mt-0.5" />
-                <span>
-                  O NEXO reduz em <strong>65%</strong> o tempo gasto a procurar mensagens soltas, criar listas duplicadas e calcular orçamentos em folhas de cálculo manuais.
-                </span>
+                  <div className="p-5 rounded-2xl bg-zinc-50 dark:bg-zinc-900/90 border border-zinc-200/80 dark:border-white/[0.07] space-y-1.5">
+                    <div className="flex items-center gap-1.5 text-xs font-medium text-zinc-500 dark:text-zinc-400">
+                      <DollarSign size={14} className="text-emerald-500" />
+                      <span>Poupança em Apps / Ano</span>
+                    </div>
+                    <div className="font-display text-3xl sm:text-4xl font-extrabold text-emerald-600 dark:text-emerald-400 tracking-tight">
+                      <AnimatedNumber value={moneySavedPerYear} format={(v) => `${Math.round(v)}€`} />
+                    </div>
+                  </div>
+                </div>
+
+                <div className="p-5 rounded-2xl bg-zinc-50 dark:bg-zinc-900/90 border border-zinc-200/80 dark:border-white/[0.07] flex items-center justify-between gap-4">
+                  <div className="space-y-0.5">
+                    <div className="flex items-center gap-1.5 text-xs font-medium text-zinc-500 dark:text-zinc-400">
+                      <TrendingUp size={14} className="text-violet-500" />
+                      <span>Ações Organizadas com IA / Mês</span>
+                    </div>
+                    <div className="font-display text-2xl font-extrabold text-zinc-950 dark:text-white">
+                      +<AnimatedNumber value={tasksAutomated} /> tarefas
+                    </div>
+                  </div>
+
+                  <Link
+                    to="/register"
+                    className="px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-semibold press-tactile flex items-center gap-1.5 shrink-0"
+                  >
+                    <span>Começar</span>
+                    <ArrowRight size={14} />
+                  </Link>
+                </div>
               </div>
             </div>
-
-            {/* Results Right Column */}
-            <div className="lg:col-span-6 bg-slate-900/90 rounded-2xl p-6 border border-slate-800 space-y-5">
-              <h4 className="text-xs font-bold tracking-widest text-indigo-400 uppercase">
-                Resultado Estimado de Poupança Anual
-              </h4>
-
-              {/* Stat 1: Hours Saved */}
-              <div className="flex items-center gap-4 p-4 rounded-xl bg-blue-500/10 border border-blue-500/20">
-                <div className="p-3 rounded-xl bg-blue-600 text-white shrink-0">
-                  <Clock size={24} />
-                </div>
-                <div>
-                  <div className="text-3xl font-black text-white">
-                    +{hoursSavedPerYear} Horas
-                  </div>
-                  <div className="text-xs font-medium text-blue-300">
-                    Tempo livre recuperado por ano para a tua vida
-                  </div>
-                </div>
-              </div>
-
-              {/* Stat 2: Money Saved */}
-              <div className="flex items-center gap-4 p-4 rounded-xl bg-emerald-500/10 border border-emerald-500/20">
-                <div className="p-3 rounded-xl bg-emerald-600 text-white shrink-0">
-                  <DollarSign size={24} />
-                </div>
-                <div>
-                  <div className="text-3xl font-black text-white">
-                    ~{moneySavedPerYear}€ / ano
-                  </div>
-                  <div className="text-xs font-medium text-emerald-300">
-                    Poupados ao eliminar subscrições pagas de apps dispersas
-                  </div>
-                </div>
-              </div>
-
-              {/* Stat 3: Tasks Automated */}
-              <div className="flex items-center gap-4 p-4 rounded-xl bg-purple-500/10 border border-purple-500/20">
-                <div className="p-3 rounded-xl bg-purple-600 text-white shrink-0">
-                  <TrendingUp size={24} />
-                </div>
-                <div>
-                  <div className="text-3xl font-black text-white">
-                    {tasksAutomated} Ações
-                  </div>
-                  <div className="text-xs font-medium text-purple-300">
-                    Tarefas e sincronizações de agenda simplificadas por mês
-                  </div>
-                </div>
-              </div>
-
-              <Link
-                to="/register"
-                className="w-full py-3.5 px-4 rounded-xl bg-gradient-to-r from-blue-500 to-indigo-500 hover:from-blue-600 hover:to-indigo-600 text-white font-bold text-center text-sm shadow-md transition-all block"
-              >
-                Recuperar Este Tempo Agora no NEXO
-              </Link>
-            </div>
-
           </div>
-        </div>
-
+        </MotionReveal>
       </div>
     </section>
   );

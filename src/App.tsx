@@ -1,6 +1,7 @@
 import React from 'react';
 import { BrowserRouter } from 'react-router-dom';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
+import { MotionConfig } from 'motion/react';
 import { LanguageProvider } from './i18n';
 import { ThemeProvider } from './context/ThemeContext';
 import { AccessibilityProvider } from './context/AccessibilityContext';
@@ -19,20 +20,22 @@ const queryClient = new QueryClient({
 
 export const App: React.FC = () => {
   return (
-    <QueryClientProvider client={queryClient}>
-      <LanguageProvider>
-        <ThemeProvider>
-          <AccessibilityProvider>
-            <AuthProvider>
-              <BrowserRouter>
-                <AppRoutes />
-                <CookieConsentBanner />
-              </BrowserRouter>
-            </AuthProvider>
-          </AccessibilityProvider>
-        </ThemeProvider>
-      </LanguageProvider>
-    </QueryClientProvider>
+    <MotionConfig reducedMotion="user">
+      <QueryClientProvider client={queryClient}>
+        <LanguageProvider>
+          <ThemeProvider>
+            <AccessibilityProvider>
+              <AuthProvider>
+                <BrowserRouter>
+                  <AppRoutes />
+                  <CookieConsentBanner />
+                </BrowserRouter>
+              </AuthProvider>
+            </AccessibilityProvider>
+          </ThemeProvider>
+        </LanguageProvider>
+      </QueryClientProvider>
+    </MotionConfig>
   );
 };
 
