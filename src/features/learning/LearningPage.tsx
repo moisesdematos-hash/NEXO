@@ -25,6 +25,7 @@ import {
   BookOpen,
   Star,
   CheckCircle2,
+  Search,
 } from 'lucide-react';
 import { useQueryClient } from '@tanstack/react-query';
 import { useLearning, useLearningPlans, useLearningItems } from '../../hooks/useLearning';
@@ -498,6 +499,10 @@ export const LearningPage: React.FC = () => {
   // Screen reader announcement
   const [announcement, setAnnouncement] = useState('');
 
+  // Catalog filter & search state
+  const [catalogCategory, setCatalogCategory] = useState<string>('Todos');
+  const [catalogSearch, setCatalogSearch] = useState<string>('');
+
   // Preferences state
   const [learningPrefs, setLearningPrefs] = useState<LearningPreferences>(() => {
     try {
@@ -910,8 +915,53 @@ export const LearningPage: React.FC = () => {
           </div>
         </div>
 
+        {/* Filtros de Categoria & Pesquisa do Catálogo */}
+        <div className="flex flex-col md:flex-row md:items-center justify-between gap-3">
+          <div className="flex items-center gap-1.5 flex-wrap">
+            {['Todos', ...Array.from(new Set(VERIFIED_COURSE_TEMPLATES.map((c) => c.category)))].map((cat) => {
+              const count = cat === 'Todos'
+                ? VERIFIED_COURSE_TEMPLATES.length
+                : VERIFIED_COURSE_TEMPLATES.filter((c) => c.category === cat).length;
+              const isActive = catalogCategory === cat;
+              return (
+                <button
+                  key={cat}
+                  type="button"
+                  onClick={() => setCatalogCategory(cat)}
+                  className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-all cursor-pointer border ${
+                    isActive
+                      ? 'bg-indigo-600 text-white border-indigo-600 shadow-xs'
+                      : 'bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-800 hover:border-indigo-300 dark:hover:border-indigo-700'
+                  }`}
+                >
+                  {cat} ({count})
+                </button>
+              );
+            })}
+          </div>
+
+          <div className="relative w-full md:w-64 shrink-0">
+            <Search size={14} className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
+            <input
+              type="text"
+              value={catalogSearch}
+              onChange={(e) => setCatalogSearch(e.target.value)}
+              placeholder={`Pesquisar nos ${VERIFIED_COURSE_TEMPLATES.length} cursos...`}
+              className="w-full pl-8 pr-3 py-1.5 rounded-xl text-xs bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-indigo-500"
+            />
+          </div>
+        </div>
+
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-          {VERIFIED_COURSE_TEMPLATES.map((tmpl) => {
+          {VERIFIED_COURSE_TEMPLATES.filter((tmpl) => {
+            const matchesCat = catalogCategory === 'Todos' || tmpl.category === catalogCategory;
+            const q = catalogSearch.trim().toLowerCase();
+            const matchesSearch = !q ||
+              tmpl.title.toLowerCase().includes(q) ||
+              tmpl.description.toLowerCase().includes(q) ||
+              tmpl.tags.some((tag) => tag.toLowerCase().includes(q));
+            return matchesCat && matchesSearch;
+          }).map((tmpl) => {
             const isAlreadyAdded = objectives.some(
               (o) => o.title.toLowerCase().trim() === tmpl.title.toLowerCase().trim()
             );
