@@ -142,13 +142,13 @@ export const aiService = {
       if (!edgeSuccess) {
         const groqKey = getEffectiveApiKey('groq');
 
-        // Try local proxy first in browser context to avoid CORS errors
-        const endpoints =
-          typeof window !== 'undefined'
-            ? ['/api/groq/openai/v1/chat/completions', 'https://api.groq.com/openai/v1/chat/completions']
-            : ['https://api.groq.com/openai/v1/chat/completions', '/api/groq/openai/v1/chat/completions'];
+        // Use local Vite proxy only on localhost; call Groq directly in production (Vercel)
+        const isLocalhost = typeof window !== 'undefined' && (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1');
+        const endpoints = isLocalhost
+          ? ['/api/groq/openai/v1/chat/completions', 'https://api.groq.com/openai/v1/chat/completions']
+          : ['https://api.groq.com/openai/v1/chat/completions'];
 
-        const candidateModels = ['llama-3.3-70b-versatile', 'llama-3.1-8b-instant', 'qwen/qwen3.8-27b', 'groq/compound'];
+        const candidateModels = ['qwen/qwen3.8-27b', 'openai/gpt-oss-120b', 'llama-3.3-70b-versatile', 'llama-3.1-8b-instant'];
 
         // Pass 1: Try with structured tools
         for (const endpoint of endpoints) {

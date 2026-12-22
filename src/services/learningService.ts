@@ -421,60 +421,69 @@ export const learningService = {
       try {
         const groqKey = getEffectiveApiKey('groq');
         if (groqKey) {
-          const endpoints = ['/api/groq/openai/v1/chat/completions', 'https://api.groq.com/openai/v1/chat/completions'];
+          const isLocalhost = typeof window !== 'undefined' && (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1');
+          const endpoints = isLocalhost
+            ? ['/api/groq/openai/v1/chat/completions', 'https://api.groq.com/openai/v1/chat/completions']
+            : ['https://api.groq.com/openai/v1/chat/completions'];
+          const candidateModels = ['qwen/qwen3.8-27b', 'openai/gpt-oss-120b', 'llama-3.3-70b-versatile'];
+          let generated = false;
           for (const endpoint of endpoints) {
-            try {
-              const res = await fetch(endpoint, {
-                method: 'POST',
-                headers: {
-                  'Content-Type': 'application/json',
-                  Authorization: `Bearer ${groqKey}`,
-                },
-                body: JSON.stringify({
-                  model: 'llama-3.3-70b-versatile',
-                  messages: [
-                    {
-                      role: 'system',
-                      content: 'Gera um currículo de estudo exaustivo, profundo e profissional com NO MÍNIMO 10 MÓDULOS OBRIGATÓRIOS (Módulo 1 até Módulo 10) para o curso pedido em Português de Portugal. Cada módulo deve ter um título temático detalhado e 2 a 3 tópicos práticos essenciais. O JSON deve seguir a estrutura exata: { "stages": [ { "title": "Módulo 1: ...", "topics": ["Tópico 1...", "Tópico 2..."] }, ... até Módulo 10 ] }. Responde ESTRITAMENTE o JSON puro sem qualquer texto adicional.'
-                    },
-                    {
-                      role: 'user',
-                      content: `Gera o currículo completo com 10 módulos para o curso: "${topicTitle}"`
-                    }
-                  ],
-                  temperature: 0.3,
-                  max_tokens: 3500,
-                })
-              });
-              if (res.ok) {
-                const data = await res.json();
-                const raw = data?.choices?.[0]?.message?.content?.trim() || '';
-                const cleanJson = raw.replace(/^```json/i, '').replace(/^```/, '').replace(/```$/, '').trim();
-                const parsed = JSON.parse(cleanJson);
-                if (Array.isArray(parsed?.stages) && parsed.stages.length > 0) {
-                  stages = parsed.stages.map((st: any, idx: number) => ({
-                    title: st.title || st.stage_title || `Módulo ${idx + 1}: Etapa de Estudo`,
-                    topics: Array.isArray(st.topics) && st.topics.length > 0 ? st.topics : ['Fundamentos e Teoria', 'Prática e Aplicação']
-                  }));
+            if (generated) break;
+            for (const model of candidateModels) {
+              try {
+                const res = await fetch(endpoint, {
+                  method: 'POST',
+                  headers: {
+                    'Content-Type': 'application/json',
+                    Authorization: `Bearer ${groqKey}`,
+                  },
+                  body: JSON.stringify({
+                    model,
+                    messages: [
+                      {
+                        role: 'system',
+                        content: 'Gera um currículo de estudo exaustivo, profundo e profissional com NO MÍNIMO 10 MÓDULOS OBRIGATÓRIOS (Módulo 1 até Módulo 10) para o curso pedido em Português de Portugal. Cada módulo deve ter um título temático detalhado e 2 a 3 tópicos práticos essenciais. O JSON deve seguir a estrutura exata: { "stages": [ { "title": "Módulo 1: ...", "topics": ["Tópico 1...", "Tópico 2..."] }, ... até Módulo 10 ] }. Responde ESTRITAMENTE o JSON puro sem qualquer texto adicional.'
+                      },
+                      {
+                        role: 'user',
+                        content: `Gera o currículo completo com 10 módulos para o curso: "${topicTitle}"`
+                      }
+                    ],
+                    temperature: 0.3,
+                    max_tokens: 3500,
+                  })
+                });
+                if (res.ok) {
+                  const data = await res.json();
+                  const raw = data?.choices?.[0]?.message?.content?.trim() || '';
+                  const cleanJson = raw.replace(/^```json/i, '').replace(/^```/, '').replace(/```$/, '').trim();
+                  const parsed = JSON.parse(cleanJson);
+                  if (Array.isArray(parsed?.stages) && parsed.stages.length > 0) {
+                    stages = parsed.stages.map((st: any, idx: number) => ({
+                      title: st.title || st.stage_title || `Módulo ${idx + 1}: Etapa de Estudo`,
+                      topics: Array.isArray(st.topics) && st.topics.length > 0 ? st.topics : ['Fundamentos e Teoria', 'Prática e Aplicação']
+                    }));
 
-                  // Save this newly generated course to Community Cache for future users!
-                  knowledgeReuseService.saveToCommunityTemplates({
-                    id: `comm-${Date.now()}`,
-                    title: topicTitle,
-                    category: 'Tecnologia',
-                    description: `Curso completo de 10 módulos sobre ${topicTitle}`,
-                    iconName: 'BookOpen',
-                    estimatedHours: 35,
-                    rating: 4.95,
-                    studentsCount: 1,
-                    tags: [topicTitle.toLowerCase()],
-                    stages,
-                  });
-                  break;
+                    // Save this newly generated course to Community Cache for future users!
+                    knowledgeReuseService.saveToCommunityTemplates({
+                      id: `comm-${Date.now()}`,
+                      title: topicTitle,
+                      category: 'Tecnologia',
+                      description: `Curso completo de 10 módulos sobre ${topicTitle}`,
+                      iconName: 'BookOpen',
+                      estimatedHours: 35,
+                      rating: 4.95,
+                      studentsCount: 1,
+                      tags: [topicTitle.toLowerCase()],
+                      stages,
+                    });
+                    generated = true;
+                    break;
+                  }
                 }
+              } catch {
+                // try next model/endpoint or fallback to templates
               }
-            } catch {
-              // try next endpoint or fallback to templates
             }
           }
         }
@@ -536,21 +545,26 @@ export const learningService = {
       try {
         const groqKey = getEffectiveApiKey('groq');
         if (groqKey) {
-          const endpoints = ['/api/groq/openai/v1/chat/completions', 'https://api.groq.com/openai/v1/chat/completions'];
+          const isLocalhost = typeof window !== 'undefined' && (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1');
+          const endpoints = isLocalhost
+            ? ['/api/groq/openai/v1/chat/completions', 'https://api.groq.com/openai/v1/chat/completions']
+            : ['https://api.groq.com/openai/v1/chat/completions'];
+          const candidateModels = ['qwen/qwen3.8-27b', 'openai/gpt-oss-120b', 'llama-3.3-70b-versatile'];
           for (const endpoint of endpoints) {
-            try {
-              const res = await fetch(endpoint, {
-                method: 'POST',
-                headers: {
-                  'Content-Type': 'application/json',
-                  Authorization: `Bearer ${groqKey}`,
-                },
-                body: JSON.stringify({
-                  model: 'llama-3.3-70b-versatile',
-                  messages: [
-                    {
-                      role: 'system',
-                      content: `És o Mentor Especialista Sénior e Professor Catedrático do NEXO.
+            for (const model of candidateModels) {
+              try {
+                const res = await fetch(endpoint, {
+                  method: 'POST',
+                  headers: {
+                    'Content-Type': 'application/json',
+                    Authorization: `Bearer ${groqKey}`,
+                  },
+                  body: JSON.stringify({
+                    model,
+                    messages: [
+                      {
+                        role: 'system',
+                        content: `És o Mentor Especialista Sénior e Professor Catedrático do NEXO.
 Gera uma aula densa, profunda, exaustiva e de nível magistral para:
 Curso: "${courseTitle}"
 Módulo: "${stageTitle}"
@@ -585,48 +599,49 @@ Responde OBRIGATORIAMENTE APENAS em JSON válido no seguinte formato:
   "audioSummary": "Texto narrativo fluido, amigável e completo para ser lido pelo professor de voz.",
   "tutorPrompt": "Questão avançada para o aluno debater com o Tutor IA do NEXO."
 }`
+                      }
+                    ],
+                    temperature: 0.35,
+                    max_tokens: 4096,
+                    response_format: { type: 'json_object' }
+                  })
+                });
+
+                if (res.ok) {
+                  const data = await res.json();
+                  const text = data.choices?.[0]?.message?.content?.trim();
+                  if (text) {
+                    const parsed = JSON.parse(text);
+                    const fullLesson: LessonContent = {
+                      id: lessonId,
+                      title: lessonTitle,
+                      courseTitle,
+                      stageTitle,
+                      summary: parsed.summary || 'Resumo da aula de estudo.',
+                      explanation: parsed.explanation || 'Conteúdo explicativo da aula.',
+                      keyPoints: Array.isArray(parsed.keyPoints) ? parsed.keyPoints : ['Conceito base', 'Aplicação prática'],
+                      examples: Array.isArray(parsed.examples) ? parsed.examples : [],
+                      quiz: parsed.quiz || {
+                        question: `Qual o ponto principal de ${lessonTitle}?`,
+                        options: ['Compreender os fundamentos', 'Avançar sem praticar', 'Apenas memorizar', 'Ignorar exemplos'],
+                        correctIndex: 0,
+                        explanation: 'Compreender os fundamentos é essencial para o domínio.'
+                      },
+                      audioSummary: parsed.audioSummary || parsed.summary || 'Resumo em áudio da aula.',
+                      tutorPrompt: parsed.tutorPrompt || `Como posso aplicar ${lessonTitle} na prática?`
+                    };
+
+                    try {
+                      localStorage.setItem(cacheKey, JSON.stringify(fullLesson));
+                    } catch {
+                      // ignore
                     }
-                  ],
-                  temperature: 0.35,
-                  max_tokens: 4096,
-                  response_format: { type: 'json_object' }
-                })
-              });
-
-              if (res.ok) {
-                const data = await res.json();
-                const text = data.choices?.[0]?.message?.content?.trim();
-                if (text) {
-                  const parsed = JSON.parse(text);
-                  const fullLesson: LessonContent = {
-                    id: lessonId,
-                    title: lessonTitle,
-                    courseTitle,
-                    stageTitle,
-                    summary: parsed.summary || 'Resumo da aula de estudo.',
-                    explanation: parsed.explanation || 'Conteúdo explicativo da aula.',
-                    keyPoints: Array.isArray(parsed.keyPoints) ? parsed.keyPoints : ['Conceito base', 'Aplicação prática'],
-                    examples: Array.isArray(parsed.examples) ? parsed.examples : [],
-                    quiz: parsed.quiz || {
-                      question: `Qual o ponto principal de ${lessonTitle}?`,
-                      options: ['Compreender os fundamentos', 'Avançar sem praticar', 'Apenas memorizar', 'Ignorar exemplos'],
-                      correctIndex: 0,
-                      explanation: 'Compreender os fundamentos é essencial para o domínio.'
-                    },
-                    audioSummary: parsed.audioSummary || parsed.summary || 'Resumo em áudio da aula.',
-                    tutorPrompt: parsed.tutorPrompt || `Como posso aplicar ${lessonTitle} na prática?`
-                  };
-
-                  try {
-                    localStorage.setItem(cacheKey, JSON.stringify(fullLesson));
-                  } catch {
-                    // ignore
+                    return fullLesson;
                   }
-                  return fullLesson;
                 }
+              } catch {
+                // try next model/endpoint or fallback
               }
-            } catch {
-              // try next or fallback
             }
           }
         }
